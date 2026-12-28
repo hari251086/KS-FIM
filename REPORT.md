@@ -3,7 +3,8 @@
 **Repo:** `hari251086/KS-FIM` | **Author:** Harishkumar Sellamuthu
 **Investigation period:** 2026-08-05 (single session, Phases 1-6)
 **Status:** Core question closed and falsified (exact, reproducible).
-Extension question (issue #5) left open, inconclusive.
+Extension question (issue #5) left open, inconclusive. Issue #7 (thesis
+§2.3.4, 2026-12-28) added as §11.
 
 ---
 
@@ -578,3 +579,41 @@ Full technical writeup with equations and per-phase validation detail:
 `ALGORITHM.md`. Project overview and version history: `README.md`. Durable
 GitHub record of the findings: issues #6 (verdict, updated every phase)
 and #5 (the still-open extension question).
+
+---
+
+## 11. Issue #7 — Thesis §2.3.4, the Alternate Inverse KS Map (added 2026-12-28)
+
+Issue #7 checked section 2.3.4 of the author's PhD thesis (eqs 2.71-2.73,
+Table 2.2, Figs 2.4-2.5). Every KS position u maps to one x, but each x
+has a circle of u's (the KS fibre). An "inverse" picks one point on it.
+The section claims that the usual pick (Table 2.2) tends to singularity,
+and that a spherical-coordinate pick (eq 2.73) is better.
+
+The issue ran in four phases:
+- **A**, exact algebra (`notebooks/inverse_ks_2_3_4.nb`);
+- **B**, Fortran checks along nine orbits (`src/ksinverse.F`,
+  `app/ksfim_inverse_orbits.F`, `test/test_ks_inverse.F`, 31 checks);
+- **C**, the original 2018 data behind Figs 2.4/2.5 and a 2018-12-09
+  TLE catalogue (`tools/catalog_ks_maps.py`,
+  `figures/issue7_catalog_ks_maps.png`);
+- **D**, the verdict below.
+
+| Claim | Verdict |
+|---|---|
+| C1: Table 2.2 tends to singularity | Does not hold: √r‖du/dx‖ ≤ 1 everywhere; its defect is a jump at x = 0. The infinities came from term-by-term reciprocal partials, which are not a Jacobian. |
+| C2: eq 2.73 is an inverse | Holds with correction: Ra from atan2, Psi = 0. |
+| C3: eq 2.73 is better | Does not hold: fewer jumps, but worse conditioning for i > 45° and unbounded at the poles. The figures reflect the zero assignment and TLE epoch sampling. |
+| C4: useful in applications | Holds with correction: usable, but no result changes with the inverse; OD and filtering need a path-continuous inverse. |
+
+For this repo, no FIM result depends on the inverse: the eigenvalues,
+rank and determinant match to 1e-13 under either map. Two findings carry
+over to any KS work:
+- **Initialising a propagation:** any inverse gives the same trajectory.
+- **Recomputing u from x along a path:** use the continuous inverse (the
+  point of each new fibre closest to the previous u), which reproduces
+  the KS flow.
+
+Detail, numbers and an erratum to §2.3.4: `ALGORITHM.md`, "Issue #7"
+sections. `REPORT.pdf` is the 2026-08-05 rendering and does not include
+this section.

@@ -66,7 +66,7 @@ state transition matrix, unstarted future work. See `ALGORITHM.md` §5, §8
 for full findings, or issue #6 for the same writeup as the durable GitHub
 record of the finding.
 
-**Issue #7 (open)** checks section 2.3.4 of the author's PhD thesis,
+**Issue #7 (done 2026-12-28)** checks section 2.3.4 of the author's PhD thesis,
 "An alternate inverse KS-transformation" (eqs 2.71-2.73, Table 2.2,
 Figs 2.4-2.5). Phase A, the exact algebra (`notebooks/inverse_ks_2_3_4.nb`,
 2026-12-28), finds:
@@ -101,8 +101,33 @@ orbits, one revolution each:
   changes with the inverse by 8.5 on a unit vector, and it is infinite
   under Table 2.2.
 
-Phases C (Figs 2.4/2.5 from a TLE catalogue) and D (verdict) are
-pending.
+Phase C (`tools/catalog_ks_maps.py`, `figures/issue7_catalog_ks_maps.png`)
+re-reads the original 2018-07-30 data behind Figs 2.4/2.5 (16,978
+objects, kept outside the repo). It also checks a 2018-12-09 Space-Track
+catalogue (17,703 TLEs, SGP4):
+- **The 2018 computation was right.** The figure data are eq 2.73 (Ra in
+  [0°, 360°)) and Table 2.2 applied to the same states, to the 9 decimals
+  the files keep.
+- **Fig 2.4's (u4,u3) cross is Table 2.2's zero assignment.** Every point
+  has u3 = 0 or u4 = 0.
+- **The GEO and LEO rings are already in Fig 2.4.** |u| = √r under any
+  inverse.
+- **Fig 2.5's empty lower half comes from the TLE epochs, not the map.**
+  Each position is at its own TLE's epoch: 53% sit at a node, and 88% of
+  the rest are north. The 2018-12-09 catalogue at its epochs gives the
+  same split (54%, 89%). Propagated to one common instant, it splits
+  evenly: 7,969 objects above the axis, 8,022 below.
+
+Phase D, the verdict, against the criteria fixed before any run:
+
+| Claim | Verdict | Reason |
+|---|---|---|
+| C1: Table 2.2 "tends to singularity" | Does not hold | √r·‖du/dx‖ ≤ 1 everywhere; the defect is a jump at x = 0. The infinities came from the reciprocal partials. |
+| C2: eq 2.73 is an inverse KS map | Holds with correction | Ra must come from atan2, not tan⁻¹(y/x); Psi must be 0, it is not free. |
+| C3: eq 2.73 is better than Table 2.2 | Does not hold | It jumps once per revolution instead of twice, but its conditioning is worse whenever i > 45° (polar: 1963 against 1.000). The figures show TLE sampling and the zero assignment, not a property of either map. |
+| C4: useful in orbital applications | Holds with correction | It is usable wherever an inverse is needed, but no propagation or FIM result changes with the inverse. Orbit determination and filtering need a path-continuous inverse, which neither map gives. |
+
+`ALGORITHM.md` lists the printed slips in §2.3.4 as an erratum.
 
 Independent of every other repo under `GitHub\` except KSROP (reused for
 the KS transformation, same pattern as KS-Pc/OREM).
@@ -162,8 +187,13 @@ KS-FIM/
 ├── notebooks/
 │   └── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
 │                             section 2.3.4 (Mathematica, with outputs)
+├── figures/
+│   └── issue7_catalog_ks_maps.png  issue #7 Phase C: data of thesis
+│                                   Figs 2.4/2.5 against a TLE catalogue
 ├── tools/
-│   ├── gen_nb_inverse.py     writes that notebook's input cells
+│   ├── catalog_ks_maps.py    issue #7 Phase C: checks and statistics of
+│                             the Figs 2.4/2.5 data, draws that figure
+│   ├── gen_nb_inverse.py     writes inverse_ks_2_3_4.nb's input cells
 │   ├── nbcells.py            cell helpers  } copied unchanged from
 │   └── run_notebook.wls      headless run  } KS-Obl tools/
 ├── input/
@@ -221,6 +251,13 @@ invoking `fpm`). Not yet verified with `gfortran`.
   outputs. Every check prints `True` or the stated closed form.
   `nbcells.py` and `run_notebook.wls` are copies of KS-Obl's `tools/` files;
   change them there first.
+- Issue #7 Phase C (Python with numpy, matplotlib and sgp4; about 1 min):
+  `py -3 -I tools/catalog_ks_maps.py <dir> <catalogue.tle> 2018-12-09T13:00 <out_dir>`.
+  `<dir>` holds the 2018 figure data `KS_Full.out` and `KSO_Full.out`, and
+  `<catalogue.tle>` is a full two-line catalogue. Neither is in the repo
+  (Space-Track terms). It prints the checks and statistics as JSON, writes
+  them to `<out_dir>/catalog_ks_stats.json`, and draws
+  `<out_dir>/issue7_catalog_ks_maps.png`.
 
 ## 6. Testing
 
@@ -284,6 +321,12 @@ condition number of each representation's position-marginal covariance).
 jumps per revolution, largest jump and smooth fibre turn (degrees),
 largest `sqrt(r)|du/dx|_F` and the declination where it occurs, and for
 the path-continuous inverse `|u_N + u_0|/sqrt(r)` after one revolution.
+`tools/catalog_ks_maps.py` writes `catalog_ks_stats.json` and the figure
+committed as `figures/issue7_catalog_ks_maps.png`. The figure has four
+panels: (a) Table 2.2 u2 against u1, from the 2018 data; (b) eq 2.73 u4
+against u3, from the same data; (c) the same for the 2018-12-09
+catalogue at each TLE epoch; (d) the same catalogue at one instant.
+Points are coloured by hemisphere.
 
 ## 8. Known Issues / Limitations
 
@@ -307,7 +350,11 @@ Phase 2.
   `notebooks/inverse_ks_2_3_4.nb`, with generator and runner in `tools/`;
   results are summarised in §1 and in `ALGORITHM.md`. Phase B adds
   `src/ksinverse.F`, `app/ksfim_inverse_orbits.F` and
-  `test/test_ks_inverse.F` (31 checks; 123/123 tests).
+  `test/test_ks_inverse.F` (31 checks; 123/123 tests). Phase C adds
+  `tools/catalog_ks_maps.py` and `figures/issue7_catalog_ks_maps.png`
+  (the 2018 data of Figs 2.4/2.5, and a 2018-12-09 catalogue). Phase D
+  gives the verdict per claim (§1) and an erratum to §2.3.4 in
+  `ALGORITHM.md`; issue #7 is done.
 
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,
@@ -399,7 +446,11 @@ Phase 2.
   pp. 45-48. Cited sources checked there: Ikeda & Miyachi, Mathematica
   Japonicae 15 (1970) 127-142, eq 3.3; Roa, Urrutxua & Peláez, MNRAS 459
   (2016) 2444-2454, eqs 23-25; Roa, *Regularization in Orbital Mechanics*
-  (De Gruyter, 2017), §3.2.4.
+  (De Gruyter, 2017), §3.2.4. Data for Phase C, not in the repo: the
+  2018-07-30 Figs 2.4/2.5 data (`KS_Full.out`, `KSO_Full.out`, from the
+  author's dissertation files, plotted by `Sort_KS.sce`) and a full
+  Space-Track TLE catalogue of 2018-12-09. SGP4 is the `sgp4` Python
+  package (Vallado's implementation).
 - **Source material under evaluation**: "Regularized Orbit Observability
   for Resident Space Objects," H. Sellamuthu, 43rd COSPAR Scientific
   Assembly, PEDAS.1-0023-21 (2021). Local copy at `<research-library>\
