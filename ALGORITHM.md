@@ -480,6 +480,87 @@ of the KS covariance along this specific orbit, not attempted here) and
 whether it holds for other eccentricities/orbit geometries -- both left as
 open follow-on work, not this phase's scope.
 
+## Issue #7, Phase A: thesis section 2.3.4, the alternate inverse KS map (2026-12-28)
+
+Thesis section 2.3.4 proposes `T2∘T1`: (x, y, z) → (Ra, El, √r) → u, with
+`u = √r (cos(El/2)cos(Ra/2), cos(El/2)sin(Ra/2), sin(El/2)cos(Ra/2), sin(El/2)sin(Ra/2))`
+(eq 2.71). Its claims:
+- **C1.** Table 2.2 (u4 = 0 if x ≥ 0, u3 = 0 if x < 0) "tends to singularity".
+- **C2.** Eq 2.73 is an inverse.
+- **C3.** Eq 2.73 is better than Table 2.2 (Figs 2.4/2.5).
+- **C4.** It is useful across orbital work.
+
+Phase A checks them with exact symbolic identities in
+`notebooks/inverse_ks_2_3_4.nb`. 78 input cells; every check prints `True`
+or the stated closed form.
+
+- **Fibre and gauge.** For any inverse u(x), `2 L3(u) du/dx = I`. The rows
+  of L3 and `Ju = (-u4, u3, -u2, u1)` are orthogonal, each of length √r, so
+  `du/dx = L3^T/(2r) + Ju v^T`. This gives `r |du/dx|_F^2 = 3/4 + τ^2` with
+  `τ = r|v|`. The 3/4 is common to every inverse; only τ, the rate at which
+  the inverse turns along the fibre, depends on the choice.
+- **C2 holds, with two conditions.**
+  - Ra must be in the right quadrant. As printed, eq 2.72's `tan^-1(y/x)`
+    returns (-x, -y, z) for x < 0.
+  - Psi must be 0. Eq 2.71 is Ikeda & Miyachi (1970) eq 3.3 with ψ = 0. The
+    thesis says ψ "can be chosen freely", but under eq 2.37 the
+    z-component becomes `r sin(El) cos ψ`, so only ψ = 0 (mod 2π) gives an
+    inverse. The free angle of the fibre is the rotation
+    `R(φ)u = cos φ u + sin φ Ju`, the same rotation the 2018 notebook
+    `KS-Space-.nb` used.
+- **C1 fails for Table 2.2 itself.**
+  - `τ_A^2 = (r - x)/(4(r + x)) <= 1/4` on x ≥ 0, and likewise τ_B on
+    x < 0. So `√r |du/dx|_F <= 1` everywhere, against √3/2 = 0.866 for the
+    best possible.
+  - Its real defect is the branch switch at x = 0, a fibre turn by
+    `atan2(z, y)` with `|Δu|^2 = 2(r - y)`. Roa et al. (2016, eqs 23-25;
+    2017, §3.2.4) use the same two branches precisely to avoid the
+    r + x → 0 singularity.
+  - Table 2.2 relations without the zero assignment describe the whole
+    fibre (Roa's angle θ). Any u is turned into the Table 2.2 point of its
+    own fibre by an explicit rotation.
+  - The printed x < 0 row has a slip: "u3 = (z u2 - y u3)/(r - x)" should
+    read u4.
+- **C3 fails on conditioning.**
+  - For eq 2.73, `v = (sin El/2) ∇Ra` and `τ^2 = tan^2(El)/4`, so
+    `√r |du/dx|_F` is unbounded near both poles. It is 3.67 at El = 82°
+    (sun-synchronous), where Table 2.2 stays at or below 1.
+  - Its half angles flip u to -u, the largest possible jump, where Ra
+    wraps.
+  - Choosing ψ = 0 is the worst case: turning eq 2.71 by -Ra/2 removes the
+    cut and the north-pole singularity, giving `τ^2 = (1 - sin El)/(4(1 + sin El))`.
+- **No inverse is smooth everywhere.**
+  - Changing the inverse changes v by a gradient, so `curl v` is the same
+    for all four inverses checked: `-(x, y, z)/(2r^3)`.
+  - That is the field of a point source with flux -2π through any sphere,
+    one full turn of the fibre angle. So no inverse can be continuous
+    everywhere (the Hopf bundle has no global section).
+  - Loop integrals show where each inverse puts the turn:
+    - one Table 2.2 branch: a full turn round the -x half-axis;
+    - eq 2.71 turned by -Ra/2: a full turn round -z;
+    - eq 2.73: a half turn round each pole, which is u → -u and is why it
+      needs the Ra cut.
+- **C4: the starting inverse does not matter for propagation.**
+  - u' = L^T(u) ẋ/2 satisfies the bilinear relation for every u.
+  - A constant fibre rotation commutes with the KS equations of motion:
+    `L(Ru)^T p = R L(u)^T p`, and dot products and B(u, v) are unchanged.
+  - So any inverse used at the start gives the same x(t), ẋ(t) and t.
+    The choice matters only where u is recomputed from x along a path, and
+    there continuity is what is needed. That is the same fix this repo
+    applied in Phase 7: propagate u, don't re-invert.
+- **Observation partials (O5).**
+  - `dh/du = (dh/dx) 2 L3(u)` is polynomial and regular for any u; no
+    inverse is involved.
+  - The 2018 notebook `FIM.nb` set `du_i/dx_k = 1/(dx_k/du_i)` term by
+    term, e.g. `Du4x = 1/(2 u4)`. That table gives 4 on the diagonal of
+    `(dx/du)(du/dx)`, and it is infinite wherever a component is 0, which
+    Table 2.2 always makes one. This is a likely source of the "tends to
+    singularity" claim.
+
+Pending: Phase B (Fortran inverses, jumps and conditioning along real
+orbits, KS-FIM results under eq 2.73), Phase C (Figs 2.4/2.5 from a TLE
+catalogue), Phase D (verdict per claim).
+
 ## 9. Known Limitations
 
 - ~~No GMST/epoch-accurate station placement.~~ **Resolved, Phase 2

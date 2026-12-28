@@ -66,6 +66,25 @@ state transition matrix, unstarted future work. See `ALGORITHM.md` §5, §8
 for full findings, or issue #6 for the same writeup as the durable GitHub
 record of the finding.
 
+**Issue #7 (open)** checks section 2.3.4 of the author's PhD thesis,
+"An alternate inverse KS-transformation" (eqs 2.71-2.73, Table 2.2,
+Figs 2.4-2.5). Phase A, the exact algebra (`notebooks/inverse_ks_2_3_4.nb`,
+2026-12-28), finds:
+- The alternate map is an inverse (claim C2) only with Ra taken in the
+  right quadrant and Psi = 0. Under eq 2.37, Psi is not a free angle.
+- Table 2.2 is never singular (claim C1 fails): `sqrt(r)·|du/dx| <= 1`,
+  against 0.866 for the best possible. Its defect is a jump at x = 0.
+- The alternate map has the worse Jacobian (C3 fails on that criterion):
+  unbounded near both poles, plus a jump to `-u` once per revolution.
+- No inverse can be smooth everywhere. The KS fibre angle behaves like a
+  point source of flux 2π: every inverse needs a bad set, at least one
+  half-axis.
+- A propagation started from any inverse gives the same physical results.
+- Observation partials in KS need no inverse at all.
+
+Phases B (orbits, Fortran), C (Figs 2.4/2.5 from a TLE catalogue) and
+D (verdict) are pending.
+
 Independent of every other repo under `GitHub\` except KSROP (reused for
 the KS transformation, same pattern as KS-Pc/OREM).
 
@@ -113,6 +132,13 @@ KS-FIM/
 │   │                                    (Phase 6)
 │   └── test_mat_inverse.F              Gauss-Jordan inverse validation
 │                                        (Phase 6)
+├── notebooks/
+│   └── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
+│                             section 2.3.4 (Mathematica, with outputs)
+├── tools/
+│   ├── gen_nb_inverse.py     writes that notebook's input cells
+│   ├── nbcells.py            cell helpers  } copied unchanged from
+│   └── run_notebook.wls      headless run  } KS-Obl tools/
 ├── input/
 │   └── const_new.dat   physical constants (from KSROP)
 ├── fpm.toml
@@ -159,6 +185,14 @@ invoking `fpm`). Not yet verified with `gfortran`.
 - No CLI arguments or config files — all inputs (orbital elements, station
   coordinates) are hardcoded from the source presentation's own published
   tables, directly in the `app/*.F` files.
+- Issue #7 notebook (Mathematica 10.0 or later, no front end needed): from
+  the repo root, `py -3 tools/gen_nb_inverse.py <input.nb>` writes the input
+  cells; then set `NB_IN=<input.nb>` and `NB_OUT=notebooks/inverse_ks_2_3_4.nb`
+  and run `math -noprompt -run '<<"tools/run_notebook.wls"; Exit[]'`. It
+  evaluates every cell in order (about 1 s) and saves the notebook with its
+  outputs. Every check prints `True` or the stated closed form.
+  `nbcells.py` and `run_notebook.wls` are copies of KS-Obl's `tools/` files;
+  change them there first.
 
 ## 6. Testing
 
@@ -222,6 +256,12 @@ station placement) and #4 (analytical-gradient cross-check) resolved in
 Phase 2.
 
 ## 9. Version History
+
+- **2026-12-28** — Issue #7 opened (validate thesis section 2.3.4, the
+  alternate inverse KS transformation). Phase A, the exact algebra, is in
+  `notebooks/inverse_ks_2_3_4.nb`, with generator and runner in `tools/`;
+  results are summarised in §1 and in `ALGORITHM.md`. No Fortran changed;
+  tests unchanged.
 
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,
@@ -309,6 +349,11 @@ Phase 2.
 - **KSROP** (`git+https://github.com/hari251086/KSROP`, tag `v2.2.0`) —
   KS transformation (`car2ks`/`ks2car`), Keplerian-Cartesian conversion
   (`oe2car`), physical constants.
+- **Thesis section 2.3.4 (issue #7)**: the author's PhD thesis, Ch. 2,
+  pp. 45-48. Cited sources checked there: Ikeda & Miyachi, Mathematica
+  Japonicae 15 (1970) 127-142, eq 3.3; Roa, Urrutxua & Peláez, MNRAS 459
+  (2016) 2444-2454, eqs 23-25; Roa, *Regularization in Orbital Mechanics*
+  (De Gruyter, 2017), §3.2.4.
 - **Source material under evaluation**: "Regularized Orbit Observability
   for Resident Space Objects," H. Sellamuthu, 43rd COSPAR Scientific
   Assembly, PEDAS.1-0023-21 (2021). Local copy at `<research-library>\
