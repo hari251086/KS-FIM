@@ -557,9 +557,85 @@ or the stated closed form.
     Table 2.2 always makes one. This is a likely source of the "tends to
     singularity" claim.
 
-Pending: Phase B (Fortran inverses, jumps and conditioning along real
-orbits, KS-FIM results under eq 2.73), Phase C (Figs 2.4/2.5 from a TLE
-catalogue), Phase D (verdict per claim).
+### Issue #7, Phase B: the inverses along real orbits (2026-12-28)
+
+`src/ksinverse.F` implements four inverses:
+- iopt 1, Table 2.2 (identical to the position part of `car2ks`, 1e-16);
+- iopt 2, its x ≥ 0 branch everywhere;
+- iopt 3, eq 2.73;
+- iopt 4, eq 2.71 turned by -Ra/2.
+
+It also has the fibre rotation and fibre angle, a path-continuous inverse
+(`ksinv_cont`: the point of the new fibre closest to the previous u), and
+a finite-difference Jacobian that evaluates on the centre point's branch.
+
+`test/test_ks_inverse.F` has 31 checks; all pass.
+- **Numerical confirmation of Phase A.** Finite-difference τ matches the
+  notebook's closed forms for all four inverses to 1e-10, and
+  `r|du/dx|_F^2 = 3/4 + τ^2` holds. Table 2.2's maximum over 246 points
+  is 1.0000.
+- **No KS-FIM result depends on the inverse.** KS FIM eigenvalues, rank
+  and reduced determinant from eq 2.73's u equal those from `car2ks`'s
+  to 1e-13.
+- **Propagation is unchanged.** Propagating the KS closed form (thesis
+  eqs 2.57/2.63) from either inverse gives the same x(t), ẋ(t) (3e-16),
+  and the two u(t) differ by the starting fibre turn.
+- **The path-continuous inverse is the KS flow.** It equals the
+  KS-propagated u over one Molniya revolution to 2e-12, and both return
+  to -u0. Discrete closeness is the bilinear relation B(u,u') = 0.
+- **Eq 2.72 as printed loses digits near the poles.** El = asin(z/r) has
+  a round-trip error of 4e-10 at 2.2e-7 rad from the pole. The code uses
+  El = atan2(z, √(x²+y²)), exact to 2e-16.
+- **The reciprocal-table gradient is invalid (O5).** The range gradient
+  of the 2018-2020 notebooks (`DRux = Σ D[R,ui]·Duix`,
+  `Duix = 1/(∂x/∂ui)`) differs by 8.5, on a unit vector, between two valid
+  inverses of the same point. The regular form `Σ (∂R/∂ui) L(k,i)/(2r)`
+  is ∂R/∂x for both (2e-16).
+  - This table is used in `FIM.nb`, `FIM_New.nb` (2018) and the 2020
+    `FIM_New` notebooks.
+  - One 2020 notebook kept `Power::infy` (1/0) messages in its saved
+    output.
+  - The 2020 notebooks obtain u by the spherical route (eq 2.73), which
+    keeps every component non-zero.
+  - Whether specific COSPAR-slide numbers came from these rows was not
+    traced; that would need re-running the 2020 notebooks on their inputs.
+
+`app/ksfim_inverse_orbits.F` runs nine orbits, one revolution each at
+3600 samples. Columns: jumps per revolution, largest jump (fibre turn,
+degrees), and largest √r|du/dx|_F (0.866 is the least possible).
+
+| Orbit | Table 2.2 | one branch | eq 2.73 | eq 2.71 turned | continuous: \|u_N + u_0\|/√r |
+|---|---|---|---|---|---|
+| LEO i=51.6° | 2, 132°, 1.000 | 0, 2.60 | 1, 180°, 1.071 | 0, 1.68 | 4e-15 |
+| SSO i=98.2° | 2, 102°, 1.000 | 0, 1.50 | 1, 180°, 3.576 | 0, 7.03 | 2e-15 |
+| Polar, plane x-z | 2, 90°, 1.000 | 0, 574 | 1, 180°, 1963 | 0, 3927 | 1e-16 |
+| GEO i=0.05° | 2, 180°, 1.000 | 0, 2199 | 1, 180°, 0.866 | 0, 1.00 | 1e-15 |
+| Molniya i=63.4° | 2, 125°, 1.000 | 0, 1.65 | 1, 180°, 1.322 | 0, 2.29 | 7e-15 |
+| HEO 35497 (i=5.8°) | 2, 174°, 1.000 | 0, 41.4 | 1, 180°, 0.868 | 0, 1.03 | 5e-15 |
+| HEO 37151 (i=24.9°) | 2, 157°, 1.000 | 0, 5.85 | 1, 180°, 0.896 | 0, 1.17 | 5e-15 |
+| HEO 39615 (i=48.5°) | 2, 151°, 1.000 | 0, 1.60 | 1, 180°, 1.034 | 0, 1.58 | 3e-15 |
+| HEO 42928 (i=19.1°) | 2, 166°, 1.000 | 0, 4.37 | 1, 180°, 0.883 | 0, 1.12 | 4e-15 |
+
+**Reading the table:**
+- **Table 2.2** jumps twice per revolution (once at each x = 0
+  crossing, by atan2(z, y)) and stays at or below 1.
+- **Eq 2.73** jumps once (u → -u). Its worst conditioning is
+  `sqrt(3/4 + tan^2(i)/4)`, which is below Table 2.2's 1.000 exactly when
+  i ≤ 45° (or ≥ 135°).
+- **One branch** has no jumps but blows up near the -x half-axis, so near
+  any orbit whose plane contains it (GEO, polar x-z).
+- **Eq 2.71 turned** has no jumps but blows up near the south pole.
+- **The path-continuous inverse** has no jumps and no conditioning issue
+  (it is not a function of x alone), and it returns -u0 after one
+  revolution, as KS propagation does.
+
+**C3 against its pre-registered criterion** (fewer jumps AND conditioning
+no worse than Table 2.2):
+- holds for the four orbits with i < 45°: GEO and HEO 35497, 37151, 42928;
+- fails for LEO 51.6°, HEO 39615, Molniya, SSO and polar.
+
+Pending: Phase C (Figs 2.4/2.5 from a TLE catalogue), Phase D (verdict
+per claim).
 
 ## 9. Known Limitations
 
