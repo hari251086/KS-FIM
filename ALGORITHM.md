@@ -634,8 +634,97 @@ no worse than Table 2.2):
 - holds for the four orbits with i < 45°: GEO and HEO 35497, 37151, 42928;
 - fails for LEO 51.6°, HEO 39615, Molniya, SSO and polar.
 
-Pending: Phase C (Figs 2.4/2.5 from a TLE catalogue), Phase D (verdict
-per claim).
+### Issue #7, Phase C: the data behind Figs 2.4/2.5 (2026-12-28)
+
+**The 2018-07-30 figure data still exist**, so no catalogue had to be
+fetched. They are the author's dissertation files `KS_Full.out` (eq 2.73)
+and `KSO_Full.out` (Table 2.2), which the 2018 Scilab script `Sort_KS.sce`
+plots as Figs 2.5 and 2.4. They hold 16,978 objects, each with u and u'.
+`tools/catalog_ks_maps.py` reads them, plus a full Space-Track catalogue of
+2018-12-09 (17,703 TLEs). It propagates that catalogue with SGP4 to each
+TLE's own epoch and to 2018-12-09 13:00 UTC.
+
+**The 2018 computation was right.**
+- Both files give the same positions (3e-11) and velocities (4e-11), and
+  both satisfy the bilinear relation (2e-11). The files keep 9 decimals,
+  which limits all of these.
+- `KS_Full.out` is eq 2.73 with Ra in [0°, 360°) and El the declination
+  (7e-11). `KSO_Full.out` is Table 2.2 (2e-11).
+- With Ra in [0°, 360°), sin(Ra/2) ≥ 0. So u2 ≥ 0 for every object (Fig
+  2.5's (u2,u1) panel has no lower half), and the sign of u4 is the sign of
+  El.
+
+**O6 holds.**
+- **Fig 2.4's (u4,u3) panel is the zero assignment.** Every point has
+  u3 = 0 (51.5%, x < 0) or u4 = 0 (48.5%, x ≥ 0), which puts every point
+  on an axis.
+- **The rings are already in Fig 2.4.** Its (u2,u1) panel shows the LEO
+  band near 85 and the GEO arc at √42164 = 205. The arc spans fibre angles
+  -45° to 135°: Table 2.2 keeps u1 ≥ 0.707√r on x ≥ 0 and u2 ≥ 0.707√r on
+  x < 0, so the third quadrant is empty.
+- **Fig 2.5 is a spherical-coordinate plot.** By the gauge
+  u1u4 = u2u3, its two panels are polar plots at the same angle Ra/2:
+  (u1,u2) has radius √r cos(El/2), and (u3,u4) has radius √r sin(El/2).
+  Nothing in it goes beyond (r, Ra, El).
+- **The two inverses agree for objects at a node.** For the 53% of states
+  at a node, eq 2.73 gives the same u as Table 2.2 (36%) or -u (15%).
+
+**The empty lower half of Fig 2.5's (u4,u3) panel comes from the TLE
+epochs, not the map.** Counts are above (u4 > 1) and below (u4 < -1) the
+axis:
+
+| Data | at a node (\|El\| < 0.01°) | north, off the nodes | u4 > 1 | u4 < -1 |
+|---|---|---|---|---|
+| 2018-07-30 figure data | 53.0% | 87.7% | 6,452 | 467 |
+| 2018-12-09 catalogue, each at its epoch | 54.4% | 89.3% | 6,540 | 465 |
+| 2018-12-09 catalogue, all at one instant | 0.6% | 49.7% | 7,969 | 8,022 |
+
+- The 2018 states are at each TLE's own epoch. About half the TLE epochs
+  sit at a node, and 99.6% of those at the ascending node, so their u3 and
+  u4 are near 0.
+- Of the rest, nearly 9 in 10 are north. That includes about 2,350 LEO
+  objects at El ≈ 27°N (99% north), which form the ring of radius 20 in
+  Fig 2.5. The cause of that cluster was not traced.
+- The same skew appears in a catalogue from four months later, so it is
+  not specific to the 2018-07-30 date. Propagated to one instant, the
+  catalogue splits evenly.
+- The Ra range only decides which half-plane each hemisphere lands in. It
+  is not the cause.
+
+`figures/issue7_catalog_ks_maps.png` shows (a) Table 2.2's (u2,u1) panel
+from the 2018 data, then the (u4,u3) panel of eq 2.73 for (b) the 2018
+data, (c) the 2018-12-09 catalogue at each epoch and (d) the same
+catalogue at one instant. Points are coloured by hemisphere.
+
+### Issue #7, Phase D: verdict (2026-12-28)
+
+The criteria were fixed in the issue before any run.
+
+| Claim | Verdict | Evidence |
+|---|---|---|
+| C1: Table 2.2 "tends to singularity"; an alternate inverse is necessary | **Does not hold** | √r‖du/dx‖ ≤ 1 everywhere (A, exact; B, 1.000 on nine orbits). Correctly built partials need no inverse. The infinities came from the reciprocal partials (`Duix = 1/(∂x/∂ui)`), which are infinite whenever a component is 0. |
+| C2: eq 2.73 is an inverse KS map | **Holds with correction** | Ra must come from atan2, not tan⁻¹(y/x). Psi must be 0, not free. The 2018 data used the correct quadrant. |
+| C3: eq 2.73 is better than Table 2.2 (Figs 2.4/2.5) | **Does not hold** | It jumps once per revolution against twice, but its conditioning is worse whenever i > 45°, and unbounded at the poles (polar orbit 1963, Table 2.2 1.000). It holds only on low-inclination orbits (4 of 9). The figures show the zero assignment, a spherical plot and TLE epoch sampling (C), and visual structure was ruled out as evidence in advance. |
+| C4: useful in a number of orbital applications | **Holds with correction** | It is usable wherever an inverse is needed, but no more effective than Table 2.2: propagation and every KS-FIM result are the same under either (B). Orbit determination and filtering need a path-continuous inverse, which neither pointwise map gives (A, B). |
+
+**Erratum to thesis §2.3.4.** The thesis itself is unchanged; this lists
+what a corrected version would say.
+1. Eq 2.72: Ra = atan2(y, x), not tan⁻¹(y/x); the latter returns
+   (-x, -y, z) for x < 0. El = atan2(z, √(x²+y²)) is the same as
+   sin⁻¹(z/r) but keeps full precision near the poles.
+2. "Psi can be chosen freely": under eq 2.37, only ψ = 0 gives an inverse.
+   The free angle is the fibre rotation `R(φ)u = cos φ u + sin φ Ju`.
+3. Table 2.2, x < 0 row: the left side "u3 = (z u2 - y u3)/(r - x)"
+   should read u4.
+4. "Meyachi" should read Miyachi.
+5. Table 2.2 does not tend to singularity: √r‖du/dx‖ ≤ 1. Its defect is a
+   fibre jump at x = 0. Eq 2.73 trades it for a -u jump at the Ra cut and
+   an unbounded Jacobian at the poles. No pointwise inverse avoids jumps
+   (Hopf bundle); a path-continuous one does.
+6. Figs 2.4/2.5: the rings are visible in both. Fig 2.4's (u4,u3) cross is
+   the zero assignment, and Fig 2.5's half-empty (u4,u3) panel reflects
+   TLE epochs at the nodes and a north-heavy remainder. Neither figure
+   shows that one map is better than the other.
 
 ## 9. Known Limitations
 
