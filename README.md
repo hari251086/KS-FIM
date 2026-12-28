@@ -25,7 +25,7 @@ both FIMs independently (using KSROP's own tested KS-transformation code
 as ground truth) and checks empirically whether that's actually what's
 going on.
 
-**Status: Phase 1-6 complete (92/92 tests).** The rank-deficiency
+**Status: Phase 1-6 complete (92 tests; 123/123 with issue #7).** The rank-deficiency
 hypothesis is confirmed in every tested case, including a direct
 reproduction of the presentation's own 4 HEO case-study objects plus its
 GEO case, and the rank-corrected KS/Cartesian ratio behaves exactly as a
@@ -82,8 +82,27 @@ Figs 2.4-2.5). Phase A, the exact algebra (`notebooks/inverse_ks_2_3_4.nb`,
 - A propagation started from any inverse gives the same physical results.
 - Observation partials in KS need no inverse at all.
 
-Phases B (orbits, Fortran), C (Figs 2.4/2.5 from a TLE catalogue) and
-D (verdict) are pending.
+Phase B, in Fortran (`src/ksinverse.F`, `app/ksfim_inverse_orbits.F`,
+`test/test_ks_inverse.F`, 31 checks), confirms these along nine real
+orbits, one revolution each:
+- **Jumps.** Table 2.2 jumps twice per revolution (fibre turns of
+  90-180°). Eq 2.73 jumps once, always from u to -u.
+- **Conditioning.** Table 2.2 never exceeds 1.000. Eq 2.73 peaks at
+  `sqrt(3/4 + tan^2(i)/4)`, which beats Table 2.2 only for inclinations
+  of 45° or less: 0.866 at GEO, 3.58 sun-synchronous, 1963 polar.
+- **A path-continuous inverse has no jumps.** It reproduces the
+  KS-propagated u to 2e-12 and returns -u0 after one revolution.
+- **No KS-FIM result depends on the inverse.** FIM eigenvalues, rank and
+  determinant match to 1e-13.
+- **Eq 2.72 as printed loses digits near the poles.** El = asin(z/r)
+  gives a 4e-10 round-trip error at 2e-7 rad; the code uses atan2.
+- **The reciprocal-table range gradient is wrong.** The 2018-2020
+  notebooks' gradient (`DRux = sum D[R,ui] Duix`, `Duix = 1/(dx/dui)`)
+  changes with the inverse by 8.5 on a unit vector, and it is infinite
+  under Table 2.2.
+
+Phases C (Figs 2.4/2.5 from a TLE catalogue) and D (verdict) are
+pending.
 
 Independent of every other repo under `GitHub\` except KSROP (reused for
 the KS transformation, same pattern as KS-Pc/OREM).
@@ -101,8 +120,11 @@ KS-FIM/
 │   ├── timeconv.F       GMST (IAU-1982) + geodetic-to-ECI conversion
 │   ├── dynamics.F        exact two-body Kepler flow map + finite-
 │   │                      difference STMs, Cartesian and KS (Phase 6)
-│   └── kalman.F          sequential scalar Kalman covariance update
-│                          (Phase 6)
+│   ├── kalman.F          sequential scalar Kalman covariance update
+│   │                      (Phase 6)
+│   └── ksinverse.F       inverse KS maps of thesis section 2.3.4
+│                          (Table 2.2, eq 2.73, variants), fibre
+│                          rotation, path-continuous inverse (issue #7)
 ├── app/
 │   ├── ksfim_case_study.F   reproduces the COSPAR presentation's own
 │   │                          4 HEO case-study objects (GMST-accurate)
@@ -110,8 +132,10 @@ KS-FIM/
 │   ├── ksfim_timeseries.F   multi-revolution closed-form-ratio check,
 │   │                          144 samples over 2 revs of object 35497
 │   │                          (issue #2)
-│   └── ksfim_ekf_study.F    sequential EKF-style study, issue #5
-│                              Phase 6 (inconclusive result)
+│   ├── ksfim_ekf_study.F    sequential EKF-style study, issue #5
+│   │                          Phase 6 (inconclusive result)
+│   └── ksfim_inverse_orbits.F  inverse KS maps along 9 orbits:
+│                              jumps and conditioning (issue #7)
 ├── test/
 │   ├── test_fim_cartesian.F            hand-computable sanity check
 │   ├── test_fim_ks_rank.F              core rank-deficiency test
@@ -130,8 +154,11 @@ KS-FIM/
 │   │                                    (Phase 6)
 │   ├── test_kalman.F                   Kalman update validation
 │   │                                    (Phase 6)
-│   └── test_mat_inverse.F              Gauss-Jordan inverse validation
-│                                        (Phase 6)
+│   ├── test_mat_inverse.F              Gauss-Jordan inverse validation
+│   │                                    (Phase 6)
+│   └── test_ks_inverse.F               inverse KS maps against each
+│                                        other, car2ks and the closed
+│                                        forms of the notebook (issue #7)
 ├── notebooks/
 │   └── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
 │                             section 2.3.4 (Mathematica, with outputs)
@@ -153,9 +180,10 @@ fpm test --compiler ifx
 fpm run ksfim_case_study --compiler ifx
 fpm run ksfim_timeseries --compiler ifx
 fpm run ksfim_ekf_study --compiler ifx
+fpm run ksfim_inverse_orbits --compiler ifx
 ```
 
-Expect 92/92 tests passing and, for each of the 4 HEO case-study objects
+Expect 123/123 tests passing and, for each of the 4 HEO case-study objects
 plus the GEO case, a printed comparison of the raw (presentation-style)
 and rank-corrected KS/Cartesian determinant ratios (both finite-difference
 and analytical). `ksfim_timeseries` prints the max relative deviation from
@@ -196,8 +224,20 @@ invoking `fpm`). Not yet verified with `gfortran`.
 
 ## 6. Testing
 
-`fpm test --compiler ifx` — **92/92 tests passing** as of the last run
-documented here (2026-08-05):
+`fpm test --compiler ifx` — **123/123 tests passing** (2026-12-28; 92
+before issue #7):
+- `test_ks_inverse`: 31/31 (issue #7). Covers:
+  - round trips of the four inverses, and iopt 1 against `car2ks`;
+  - eq 2.73's gauge, its -u at the Ra cut and its lack of a limit at the
+    pole;
+  - the precision loss of the printed asin form;
+  - finite-difference τ against the notebook's closed forms, and Table
+    2.2's bound of 1;
+  - KS FIM invariance;
+  - the bilinear relation;
+  - propagation from either inverse;
+  - path-continuous inverse against the KS flow;
+  - the reciprocal-table gradient.
 - `test_fim_cartesian`: 3/3 — Cartesian FIM builder matches a
   hand-computable orthogonal-line-of-sight geometry exactly.
 - `test_fim_ks_rank`: 24/24 — `rank(F_ks) = min(nstat, 3)` across 3
@@ -239,6 +279,11 @@ prints a summary and writes `output/ksfim_timeseries_35497.csv` (per-step
 `ksfim_ekf_study` prints a summary (with explicit INCONCLUSIVE verdict)
 and writes `output/ksfim_ekf_study_35497.csv` (per-step `r`, rank and
 condition number of each representation's position-marginal covariance).
+`ksfim_inverse_orbits` prints a table and writes
+`output/ksfim_inverse_orbits.csv`: for each of 9 orbits and each inverse,
+jumps per revolution, largest jump and smooth fibre turn (degrees),
+largest `sqrt(r)|du/dx|_F` and the declination where it occurs, and for
+the path-continuous inverse `|u_N + u_0|/sqrt(r)` after one revolution.
 
 ## 8. Known Issues / Limitations
 
@@ -260,8 +305,9 @@ Phase 2.
 - **2026-12-28** — Issue #7 opened (validate thesis section 2.3.4, the
   alternate inverse KS transformation). Phase A, the exact algebra, is in
   `notebooks/inverse_ks_2_3_4.nb`, with generator and runner in `tools/`;
-  results are summarised in §1 and in `ALGORITHM.md`. No Fortran changed;
-  tests unchanged.
+  results are summarised in §1 and in `ALGORITHM.md`. Phase B adds
+  `src/ksinverse.F`, `app/ksfim_inverse_orbits.F` and
+  `test/test_ks_inverse.F` (31 checks; 123/123 tests).
 
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,

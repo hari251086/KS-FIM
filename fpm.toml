@@ -27,6 +27,11 @@ name = "ksfim_ekf_study"
 source-dir = "app"
 main = "ksfim_ekf_study.F"
 
+[[executable]]
+name = "ksfim_inverse_orbits"
+source-dir = "app"
+main = "ksfim_inverse_orbits.F"
+
 [[test]]
 name = "test_fim_cartesian"
 source-dir = "test"
@@ -81,6 +86,11 @@ main = "test_kalman.F"
 name = "test_mat_inverse"
 source-dir = "test"
 main = "test_mat_inverse.F"
+
+[[test]]
+name = "test_ks_inverse"
+source-dir = "test"
+main = "test_ks_inverse.F"
 
 [dependencies]
 ksrop = { git = "https://github.com/hari251086/KSROP", tag = "v2.2.0" }
