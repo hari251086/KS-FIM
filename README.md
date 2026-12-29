@@ -129,6 +129,27 @@ Phase D, the verdict, against the criteria fixed before any run:
 
 `ALGORITHM.md` lists the printed slips in §2.3.4 as an erratum.
 
+**Issue #8 (done 2026-12-29)** turns this into a proof,
+`docs/proof_2_3_4.pdf` (7 pages), checked step by step in
+`notebooks/proof_2_3_4.nb`. It proves the section's main result:
+- eqs 2.71-2.73 give an inverse of the KS map, with Ra by atan2 and
+  Psi = 0;
+- the eq 2.48 velocity satisfies the bilinear relation;
+- a propagation started from it gives the same trajectory as one started
+  from Table 2.2, under the full perturbed equations of motion
+  (2.45-2.47).
+
+For the three statements that do not hold, it proves what is true
+instead:
+- Table 2.2 is regular: √r·‖du/dx‖ ≤ 1.
+- No inverse is continuous on a whole sphere (Hopf bundle, π2(S³) = 0).
+  The path-continuous inverse is the KS flow itself.
+- Eq 2.73 jumps once per revolution against twice, but is worse
+  conditioned above 45° latitude.
+
+It also found one more slip, in eq 2.48: u3′ is printed as a copy of
+u1′; it should be ½(−u3ẋ − u4ẏ + u1ż).
+
 Independent of every other repo under `GitHub\` except KSROP (reused for
 the KS transformation, same pattern as KS-Pc/OREM).
 
@@ -184,9 +205,14 @@ KS-FIM/
 │   └── test_ks_inverse.F               inverse KS maps against each
 │                                        other, car2ks and the closed
 │                                        forms of the notebook (issue #7)
+├── docs/
+│   └── proof_2_3_4.tex/.pdf  issue #8: proof of thesis section 2.3.4,
+│                             with the corrections it needs
 ├── notebooks/
-│   └── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
-│                             section 2.3.4 (Mathematica, with outputs)
+│   ├── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
+│   │                         section 2.3.4 (Mathematica, with outputs)
+│   └── proof_2_3_4.nb        issue #8: exact checks of every identity
+│                             in docs/proof_2_3_4.pdf
 ├── figures/
 │   └── issue7_catalog_ks_maps.png  issue #7 Phase C: data of thesis
 │                                   Figs 2.4/2.5 against a TLE catalogue
@@ -194,6 +220,7 @@ KS-FIM/
 │   ├── catalog_ks_maps.py    issue #7 Phase C: checks and statistics of
 │                             the Figs 2.4/2.5 data, draws that figure
 │   ├── gen_nb_inverse.py     writes inverse_ks_2_3_4.nb's input cells
+│   ├── gen_nb_proof.py       writes proof_2_3_4.nb's input cells
 │   ├── nbcells.py            cell helpers  } copied unchanged from
 │   └── run_notebook.wls      headless run  } KS-Obl tools/
 ├── input/
@@ -251,6 +278,10 @@ invoking `fpm`). Not yet verified with `gfortran`.
   outputs. Every check prints `True` or the stated closed form.
   `nbcells.py` and `run_notebook.wls` are copies of KS-Obl's `tools/` files;
   change them there first.
+- Issue #8 proof: `notebooks/proof_2_3_4.nb` is built the same way from
+  `tools/gen_nb_proof.py` (70 input cells, about 2 s). The PDF is built
+  with any LaTeX engine; here, Tectonic:
+  `tectonic -X compile docs/proof_2_3_4.tex`.
 - Issue #7 Phase C (Python with numpy, matplotlib and sgp4; about 1 min):
   `py -3 -I tools/catalog_ks_maps.py <dir> <catalogue.tle> 2018-12-09T13:00 <out_dir>`.
   `<dir>` holds the 2018 figure data `KS_Full.out` and `KSO_Full.out`, and
@@ -355,6 +386,11 @@ Phase 2.
   (the 2018 data of Figs 2.4/2.5, and a 2018-12-09 catalogue). Phase D
   gives the verdict per claim (§1) and an erratum to §2.3.4 in
   `ALGORITHM.md`; issue #7 is done.
+- **2026-12-29** — Issue #8: `docs/proof_2_3_4.tex`/`.pdf`, a proof of
+  the main result of thesis §2.3.4 with the corrections it needs, and of
+  the true statements that replace the three false ones. Every identity is
+  checked in `notebooks/proof_2_3_4.nb` (`tools/gen_nb_proof.py`). New
+  slip found: eq 2.48's u3′.
 
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,

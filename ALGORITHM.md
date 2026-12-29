@@ -725,6 +725,36 @@ what a corrected version would say.
    the zero assignment, and Fig 2.5's half-empty (u4,u3) panel reflects
    TLE epochs at the nodes and a north-heavy remainder. Neither figure
    shows that one map is better than the other.
+7. Eq 2.48 (§2.3.1, used by §2.3.4): u3′ is printed as a copy of u1′. It
+   should be ½(−u3ẋ − u4ẏ + u1ż), the third row of Lᵀ(u)(ẋ, 0)/2. Found
+   in issue #8.
+
+### Issue #8: proof of §2.3.4 (2026-12-29)
+
+`docs/proof_2_3_4.pdf` proves the main result of §2.3.4 and replaces each
+false statement with a proved one. Every identity is checked in
+`notebooks/proof_2_3_4.nb`, under the same numbering.
+- **Main result (Theorems 1-3).**
+  - Eqs 2.71-2.73 give an inverse of the KS map when Ra satisfies
+    x = ρ cos Ra and y = ρ sin Ra, that is Ra = atan2(y, x).
+  - The eq 2.48 velocity satisfies B(u, u′) = 0.
+  - Under eqs 2.45-2.47 with any smooth U(x, t) and P(x, ẋ, t), a
+    constant fibre rotation maps solutions to solutions. So every inverse
+    gives the same x(t), ẋ(t), t, and the KS elements turn with u.
+- **Psi (Proposition 1).** Under eq 2.37, the Ikeda & Miyachi form with
+  angle ψ maps to a point whose z-component is r sin El cos ψ, so only
+  ψ ≡ 0 gives an inverse.
+- **No continuous inverse on a sphere (Theorem 4).** A continuous
+  section σ: S² → S³ would make h∘σ = id factor through π2(S³) = 0. The
+  common curl of the fibre-turning field, with flux −2π, is the
+  quantitative form.
+- **Replacements for the false statements.**
+  - Table 2.2: √r‖Du‖ ≤ 1 (Lemma 4, Theorem 5).
+  - The path-continuous inverse is the unique solution of
+    u̇ = Lᵀ(u)(ẋ, 0)/(2|u|²), the KS flow itself (Proposition 4).
+  - Jumps per revolution: two for Table 2.2, one for eq 2.73, for any
+    orbit plane not containing the z-axis. Eq 2.73's conditioning is no
+    worse only for i ≤ 45° (Theorem 6, Proposition 5).
 
 ## 9. Known Limitations
 
