@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       158,          7]
-NotebookDataLength[     63062,       2049]
-NotebookOptionsPosition[     57138,       1893]
-NotebookOutlinePosition[     57404,       1906]
-CellTagsIndexPosition[     57361,       1903]
+NotebookDataLength[     82525,       2652]
+NotebookOptionsPosition[     75098,       2459]
+NotebookOutlinePosition[     75364,       2472]
+CellTagsIndexPosition[     75321,       2469]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -25,8 +25,9 @@ Every algebraic identity used in docs/proof_2_3_4.pdf, checked exactly. Each \
 heading names the statement of the proof it belongs to. zq[e] is True when \
 FullSimplify reduces every entry of e to 0. Nothing is evaluated in floating \
 point. Evaluate top to bottom in a fresh kernel. The arguments that are not \
-algebra (Lemma 2's converse, Theorem 3's uniqueness step, Theorem 4, \
-Proposition 5) are proved in the document itself.\
+algebra (Lemma 2's converse, Lemma 3(d), Theorem 3's uniqueness step, Theorem \
+4, Proposition 6) are proved in the document itself. S&S (9,27) means Stiefel \
+& Scheifele (1971), section 9, equation 27.\
 \>", "Text"],
 
 Cell["Definitions", "Section"],
@@ -402,6 +403,202 @@ Cell[BoxData[
   RowBox[{
   "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True"}], 
   "}"}]], "Output"],
+
+Cell["\<\
+S&S (43,9), the fibre as printed there, is Rot[ph] u, and its direction at ph \
+= 0, S&S (43,10), is Jv[u]. Expected True, True.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ssfib", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"u1", " ", 
+       RowBox[{"Cos", "[", "ph", "]"}]}], " ", "-", " ", 
+      RowBox[{"u4", " ", 
+       RowBox[{"Sin", "[", "ph", "]"}]}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"u2", " ", 
+       RowBox[{"Cos", "[", "ph", "]"}]}], " ", "+", " ", 
+      RowBox[{"u3", " ", 
+       RowBox[{"Sin", "[", "ph", "]"}]}]}], ",", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "u2"}], " ", 
+       RowBox[{"Sin", "[", "ph", "]"}]}], " ", "+", " ", 
+      RowBox[{"u3", " ", 
+       RowBox[{"Cos", "[", "ph", "]"}]}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"u1", " ", 
+       RowBox[{"Sin", "[", "ph", "]"}]}], " ", "+", " ", 
+      RowBox[{"u4", " ", 
+       RowBox[{"Cos", "[", "ph", "]"}]}]}]}], "}"}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"zq", "[", 
+    RowBox[{"ssfib", " ", "-", " ", 
+     RowBox[{"Rot", "[", 
+      RowBox[{"ph", ",", " ", "us"}], "]"}]}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"D", "[", 
+        RowBox[{"ssfib", ",", " ", "ph"}], "]"}], " ", "/.", " ", 
+       RowBox[{"ph", " ", "->", " ", "0"}]}], ")"}], " ", "-", " ", 
+     RowBox[{"Jv", "[", "us", "]"}]}], "]"}]}], "}"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output"],
+
+Cell["Lemma 3: S&S's picture, a position and a direction", "Section"],
+
+Cell["\<\
+c2, c3 are the second and third columns of L(u); eta = L3 c2/r, zeta = L3 \
+c3/r (S&S (44,33)). (a) L c2 and L c3 have fourth component 0; K/r, eta, zeta \
+are orthonormal with (K/r) x eta = zeta. (b) eta(-u) = eta(u) and eta(lam u) \
+= eta(u), lam > 0. (c) eta(Rot[ph] u) = cos(2 ph) eta + sin(2 ph) zeta (S&S \
+(44,35)), shown for r eta, r zeta, since r is the same at Rot[ph] u. Expected \
+all True.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"c2", "[", "u_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"Lm", "[", "u", "]"}], "[", 
+    RowBox[{"[", 
+     RowBox[{"All", ",", " ", "2"}], "]"}], "]"}]}], ";", " ", 
+  RowBox[{
+   RowBox[{"c3", "[", "u_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"Lm", "[", "u", "]"}], "[", 
+    RowBox[{"[", 
+     RowBox[{"All", ",", " ", "3"}], "]"}], "]"}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"eta", "[", "u_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"L3", "[", "u", "]"}], " ", ".", " ", 
+     RowBox[{"c2", "[", "u", "]"}]}], "/", 
+    RowBox[{"(", 
+     RowBox[{"u", " ", ".", " ", "u"}], ")"}]}]}], ";", " ", 
+  RowBox[{
+   RowBox[{"zeta", "[", "u_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"L3", "[", "u", "]"}], " ", ".", " ", 
+     RowBox[{"c3", "[", "u", "]"}]}], "/", 
+    RowBox[{"(", 
+     RowBox[{"u", " ", ".", " ", "u"}], ")"}]}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"zq", "[", 
+    RowBox[{"Last", "[", 
+     RowBox[{
+      RowBox[{"Lm", "[", "us", "]"}], " ", ".", " ", 
+      RowBox[{"c2", "[", "us", "]"}]}], "]"}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{"Last", "[", 
+     RowBox[{
+      RowBox[{"Lm", "[", "us", "]"}], " ", ".", " ", 
+      RowBox[{"c3", "[", "us", "]"}]}], "]"}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"ksx", "[", "us", "]"}], " ", ".", " ", 
+       RowBox[{"eta", "[", "us", "]"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"ksx", "[", "us", "]"}], " ", ".", " ", 
+       RowBox[{"zeta", "[", "us", "]"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"eta", "[", "us", "]"}], " ", ".", " ", 
+       RowBox[{"zeta", "[", "us", "]"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"eta", "[", "us", "]"}], " ", ".", " ", 
+        RowBox[{"eta", "[", "us", "]"}]}], " ", "-", " ", "1"}], ",", " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"zeta", "[", "us", "]"}], " ", ".", " ", 
+        RowBox[{"zeta", "[", "us", "]"}]}], " ", "-", " ", "1"}]}], "}"}], 
+    "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{"Cross", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"ksx", "[", "us", "]"}], "/", 
+        RowBox[{"(", 
+         RowBox[{"us", " ", ".", " ", "us"}], ")"}]}], ",", " ", 
+       RowBox[{"eta", "[", "us", "]"}]}], "]"}], " ", "-", " ", 
+     RowBox[{"zeta", "[", "us", "]"}]}], "]"}]}], "}"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True", ",", "True", ",", "True"}], "}"}]], "Output"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{"eta", "[", 
+      RowBox[{"-", "us"}], "]"}], " ", "-", " ", 
+     RowBox[{"eta", "[", "us", "]"}]}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"eta", "[", 
+       RowBox[{"lam", " ", "us"}], "]"}], " ", "-", " ", 
+      RowBox[{"eta", "[", "us", "]"}]}], ",", " ", 
+     RowBox[{"lam", " ", ">", " ", "0"}]}], "]"}]}], "}"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output"],
+
+Cell[BoxData[
+ RowBox[{"zq", "[", 
+  RowBox[{"TrigReduce", "[", 
+   RowBox[{"Expand", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"L3", "[", 
+       RowBox[{"Rot", "[", 
+        RowBox[{"ph", ",", " ", "us"}], "]"}], "]"}], " ", ".", " ", 
+      RowBox[{"c2", "[", 
+       RowBox[{"Rot", "[", 
+        RowBox[{"ph", ",", " ", "us"}], "]"}], "]"}]}], " ", "-", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Cos", "[", 
+         RowBox[{"2", " ", "ph"}], "]"}], " ", 
+        RowBox[{
+         RowBox[{"L3", "[", "us", "]"}], " ", ".", " ", 
+         RowBox[{"c2", "[", "us", "]"}]}]}], " ", "+", " ", 
+       RowBox[{
+        RowBox[{"Sin", "[", 
+         RowBox[{"2", " ", "ph"}], "]"}], " ", 
+        RowBox[{
+         RowBox[{"L3", "[", "us", "]"}], " ", ".", " ", 
+         RowBox[{"c3", "[", "us", "]"}]}]}]}], ")"}]}], "]"}], "]"}], 
+  "]"}]], "Input"],
+
+Cell[BoxData["True"], "Output"],
 
 Cell["Theorem 1: eqs 2.71-2.73 give an inverse of the KS map", "Section"],
 
@@ -823,6 +1020,48 @@ Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"True", ",", "True", ",", "True"}], "}"}]], "Output"],
 
+Cell["\<\
+(b) eta of eq 2.71 is the east vector a = (-sin Ra, cos Ra, 0) and zeta the \
+north vector b = (-sin El cos Ra, -sin El sin Ra, cos El), the frame of S&S \
+(44,38). Expected True, True.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"TrigReduce", "[", 
+       RowBox[{"eta", "[", "t2", "]"}], "]"}], " ", "-", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", 
+         RowBox[{"Sin", "[", "ra", "]"}]}], ",", " ", 
+        RowBox[{"Cos", "[", "ra", "]"}], ",", " ", "0"}], "}"}]}], ",", " ", 
+     RowBox[{"rr", " ", ">", " ", "0"}]}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"TrigReduce", "[", 
+       RowBox[{"zeta", "[", "t2", "]"}], "]"}], " ", "-", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", 
+          RowBox[{"Sin", "[", "el", "]"}]}], " ", 
+         RowBox[{"Cos", "[", "ra", "]"}]}], ",", " ", 
+        RowBox[{
+         RowBox[{"-", 
+          RowBox[{"Sin", "[", "el", "]"}]}], " ", 
+         RowBox[{"Sin", "[", "ra", "]"}]}], ",", " ", 
+        RowBox[{"Cos", "[", "el", "]"}]}], "}"}]}], ",", " ", 
+     RowBox[{"rr", " ", ">", " ", "0"}]}], "]"}]}], "}"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output"],
+
 Cell["Theorem 2: the velocity of eq 2.48", "Section"],
 
 Cell["\<\
@@ -868,8 +1107,8 @@ Cell[BoxData[
 
 Cell["\<\
 Remark 2. The printed eq 2.48 repeats u1' as u3'. Its third component differs \
-from L^T (xdot, 0)/2 (the difference is shown), and u3' = (-u3 xdot - u4 ydot \
-+ u1 zdot)/2 (True).\
+from L^T (xdot, 0)/2 (the difference is shown). L^T (xdot, 0)/2 is S&S (9,71) \
+as printed there, with u3' = (-u3 xdot - u4 ydot + u1 zdot)/2 (True).\
 \>", "Text"],
 
 Cell[BoxData[
@@ -920,22 +1159,38 @@ Cell[BoxData[
   "}"}]], "Output"],
 
 Cell[BoxData[
- RowBox[{"zq", "[", 
-  RowBox[{
+ RowBox[{
+  RowBox[{"ss971", " ", "=", " ", 
    RowBox[{
-    RowBox[{"up", "[", "us", "]"}], "[", 
-    RowBox[{"[", "3", "]"}], "]"}], " ", "-", " ", 
-   RowBox[{
-    RowBox[{"(", 
+    RowBox[{"{", 
      RowBox[{
       RowBox[{
-       RowBox[{"-", "u3"}], " ", "xd1"}], " ", "-", " ", 
-      RowBox[{"u4", " ", "xd2"}], " ", "+", " ", 
-      RowBox[{"u1", " ", "xd3"}]}], ")"}], "/", "2"}]}], "]"}]], "Input"],
+       RowBox[{"u1", " ", "xd1"}], " ", "+", " ", 
+       RowBox[{"u2", " ", "xd2"}], " ", "+", " ", 
+       RowBox[{"u3", " ", "xd3"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "u2"}], " ", "xd1"}], " ", "+", " ", 
+       RowBox[{"u1", " ", "xd2"}], " ", "+", " ", 
+       RowBox[{"u4", " ", "xd3"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "u3"}], " ", "xd1"}], " ", "-", " ", 
+       RowBox[{"u4", " ", "xd2"}], " ", "+", " ", 
+       RowBox[{"u1", " ", "xd3"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"u4", " ", "xd1"}], " ", "-", " ", 
+       RowBox[{"u3", " ", "xd2"}], " ", "+", " ", 
+       RowBox[{"u2", " ", "xd3"}]}]}], "}"}], "/", "2"}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"zq", "[", 
+  RowBox[{
+   RowBox[{"up", "[", "us", "]"}], " ", "-", " ", "ss971"}], "]"}]], "Input"],
 
 Cell[BoxData["True"], "Output"],
 
-Cell["Lemma 3: fibre rotation commutes with the KS quantities", "Section"],
+Cell["Lemma 4: fibre rotation commutes with the KS quantities", "Section"],
 
 Cell["\<\
 (a) L3(R u) R w = L3(u) w. (b) L(R u)^T p = R L(u)^T p for p = (p1, p2, p3, \
@@ -1004,7 +1259,8 @@ Cell[BoxData[
   "}"}]], "Output"],
 
 Cell["\<\
-Eq 2.42: for any potential U(x), dU/du = 2 L3(u)^T grad U. Expected True.\
+Eq 2.42 = S&S (9,45): for any potential U(x), dU/du = 2 L3(u)^T grad U. \
+Expected True.\
 \>", "Text"],
 
 Cell[BoxData[
@@ -1046,6 +1302,46 @@ Cell[BoxData[
 Cell[BoxData["True"], "Output"],
 
 Cell["Theorem 3: propagation does not depend on the inverse", "Section"],
+
+Cell["\<\
+Eq 2.45 is S&S (9,53): -(1/4) d(r U)/du = -(U/2) u - (r/4) dU/du. Expected \
+True.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"zq", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", 
+     RowBox[{"D", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"us", " ", ".", " ", "us"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"Uf", " ", "@@", " ", 
+          RowBox[{"ksx", "[", "us", "]"}]}], ")"}]}], ",", " ", 
+       RowBox[{"{", "us", "}"}]}], "]"}]}], "/", "4"}], " ", "-", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"(", 
+         RowBox[{"Uf", " ", "@@", " ", 
+          RowBox[{"ksx", "[", "us", "]"}]}], ")"}]}], "/", "2"}], " ", "us"}],
+      " ", "-", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"us", " ", ".", " ", "us"}], ")"}], "/", "4"}], " ", 
+      RowBox[{"D", "[", 
+       RowBox[{
+        RowBox[{"Uf", " ", "@@", " ", 
+         RowBox[{"ksx", "[", "us", "]"}]}], ",", " ", 
+        RowBox[{"{", "us", "}"}]}], "]"}]}]}], ")"}]}], "]"}]], "Input"],
+
+Cell[BoxData["True"], "Output"],
 
 Cell["\<\
 The right side of eq 2.45, with U, grad U and P their values at x = K(u) (the \
@@ -1176,12 +1472,16 @@ Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"True", ",", "True"}], "}"}]], "Output"],
 
-Cell["Theorem 4: no inverse is continuous on a whole sphere", "Section"],
+Cell["\<\
+Theorem 4 and Remark 5: no inverse is continuous on a whole sphere\
+\>", "Section"],
 
 Cell["\<\
-The proof (homotopy groups) is in the document. Its quantitative form: the \
-fibre-turning field v of Table 2.2 has curl -(x, y, z)/(2 r^3), whose flux \
-through the unit sphere is -2 Pi. Expected True, then -2 Pi.\
+The proof (Lemma 3 and the Poincare-Brouwer theorem) is in the document. \
+Remark 5, its quantitative form: the fibre-turning field v of Table 2.2 has \
+curl -(x, y, z)/(2 r^3), whose flux through the unit sphere is -2 Pi, and \
+through the upper hemisphere -Pi (half the hemisphere's area, as S&S (44,40) \
+and Lemma 3(c) predict). Expected True, then -2 Pi, then -Pi.\
 \>", "Text"],
 
 Cell[BoxData[
@@ -1352,12 +1652,52 @@ Cell[BoxData[
  RowBox[{
   RowBox[{"-", "2"}], " ", "\[Pi]"}]], "Output"],
 
-Cell["Lemma 4: the Jacobian of any inverse", "Section"],
+Cell[BoxData[
+ RowBox[{"Integrate", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"cv", " ", "/.", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", " ", "->", " ", 
+          RowBox[{
+           RowBox[{"Sin", "[", "t", "]"}], " ", 
+           RowBox[{"Cos", "[", "p", "]"}]}]}], ",", " ", 
+         RowBox[{"y", " ", "->", " ", 
+          RowBox[{
+           RowBox[{"Sin", "[", "t", "]"}], " ", 
+           RowBox[{"Sin", "[", "p", "]"}]}]}], ",", " ", 
+         RowBox[{"z", " ", "->", " ", 
+          RowBox[{"Cos", "[", "t", "]"}]}]}], "}"}]}], ")"}], " ", ".", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Sin", "[", "t", "]"}], " ", 
+        RowBox[{"Cos", "[", "p", "]"}]}], ",", " ", 
+       RowBox[{
+        RowBox[{"Sin", "[", "t", "]"}], " ", 
+        RowBox[{"Sin", "[", "p", "]"}]}], ",", " ", 
+       RowBox[{"Cos", "[", "t", "]"}]}], "}"}]}], " ", 
+    RowBox[{"Sin", "[", "t", "]"}]}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", " ", "0", ",", " ", 
+     RowBox[{"Pi", "/", "2"}]}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"p", ",", " ", "0", ",", " ", 
+     RowBox[{"2", " ", "Pi"}]}], "}"}]}], "]"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"-", "\[Pi]"}]], "Output"],
+
+Cell["Lemma 5: the Jacobian of any inverse", "Section"],
 
 Cell["\<\
 The rows of L3(u) and Jv[u] are orthogonal, each of length Sqrt[r], so L3^T \
-L3/r + Jv Jv^T/r = I and du/dx = L3^T/(2 r) + Jv[u] v^T. Expected True, True, \
-True.\
+L3/r + Jv Jv^T/r = I and du/dx = L3^T/(2 r) + Jv[u] v^T. L3 L3^T = r I, so \
+L3^T/(2 r) multiplies lengths by 1/(2 Sqrt[r]), the conformal factor of S&S \
+section 43 Theorem 3. Expected True (x4).\
 \>", "Text"],
 
 Cell[BoxData[
@@ -1389,11 +1729,21 @@ Cell[BoxData[
      RowBox[{
       RowBox[{"Jv", "[", "us", "]"}], " ", ".", " ", 
       RowBox[{"Jv", "[", "us", "]"}]}], " ", "-", " ", 
-     RowBox[{"us", " ", ".", " ", "us"}]}], "]"}]}], "}"}]], "Input"],
+     RowBox[{"us", " ", ".", " ", "us"}]}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"L3", "[", "us", "]"}], " ", ".", " ", 
+      RowBox[{"Transpose", "[", 
+       RowBox[{"L3", "[", "us", "]"}], "]"}]}], " ", "-", " ", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"us", " ", ".", " ", "us"}], ")"}], " ", 
+      RowBox[{"IdentityMatrix", "[", "3", "]"}]}]}], "]"}]}], "}"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
-  RowBox[{"True", ",", "True", ",", "True"}], "}"}]], "Output"],
+  RowBox[{"True", ",", "True", ",", "True", ",", "True"}], "}"}]], "Output"],
 
 Cell["\<\
 Theorem 5: Table 2.2 is regular; its only defect is the jump at x = 0\
@@ -1401,7 +1751,7 @@ Theorem 5: Table 2.2 is regular; its only defect is the jump at x = 0\
 
 Cell["\<\
 TA (x >= 0, u4 = 0) and TB (x < 0, u3 = 0) are inverses. tau_A^2 = (r - x)/(4 \
-(r + x)), tau_B^2 = (r + x)/(4 (r - x)), and the decomposition of Lemma 4 \
+(r + x)), tau_B^2 = (r + x)/(4 (r - x)), and the decomposition of Lemma 5 \
 holds for TA. Expected True (x5).\
 \>", "Text"],
 
@@ -1588,6 +1938,113 @@ Cell[BoxData[
 
 Cell[BoxData["True"], "Output"],
 
+Cell["\<\
+S&S (9,69) and (9,70) with their free angle ph are Rot[ph] TA and Rot[-ph] \
+TB; Table 2.2 is ph = 0. Expected True, True.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"SSA", "[", "ph_", "]"}], " ", ":=", " ", 
+  RowBox[{"With", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"a", " ", "=", " ", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"R", " ", "+", " ", "x"}], ")"}], "/", "2"}], "]"}]}], "}"}],
+     ",", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"a", " ", 
+       RowBox[{"Cos", "[", "ph", "]"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"y", " ", "a", " ", 
+          RowBox[{"Cos", "[", "ph", "]"}]}], " ", "+", " ", 
+         RowBox[{"z", " ", "a", " ", 
+          RowBox[{"Sin", "[", "ph", "]"}]}]}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"R", " ", "+", " ", "x"}], ")"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"z", " ", "a", " ", 
+          RowBox[{"Cos", "[", "ph", "]"}]}], " ", "-", " ", 
+         RowBox[{"y", " ", "a", " ", 
+          RowBox[{"Sin", "[", "ph", "]"}]}]}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"R", " ", "+", " ", "x"}], ")"}]}], ",", " ", 
+      RowBox[{"a", " ", 
+       RowBox[{"Sin", "[", "ph", "]"}]}]}], "}"}]}], "]"}]}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"SSB", "[", "ph_", "]"}], " ", ":=", " ", 
+  RowBox[{"With", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"a", " ", "=", " ", 
+      RowBox[{"Sqrt", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"R", " ", "-", " ", "x"}], ")"}], "/", "2"}], "]"}]}], "}"}],
+     ",", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"y", " ", "a", " ", 
+          RowBox[{"Cos", "[", "ph", "]"}]}], " ", "+", " ", 
+         RowBox[{"z", " ", "a", " ", 
+          RowBox[{"Sin", "[", "ph", "]"}]}]}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"R", " ", "-", " ", "x"}], ")"}]}], ",", " ", 
+      RowBox[{"a", " ", 
+       RowBox[{"Cos", "[", "ph", "]"}]}], ",", " ", 
+      RowBox[{"a", " ", 
+       RowBox[{"Sin", "[", "ph", "]"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"z", " ", "a", " ", 
+          RowBox[{"Cos", "[", "ph", "]"}]}], " ", "-", " ", 
+         RowBox[{"y", " ", "a", " ", 
+          RowBox[{"Sin", "[", "ph", "]"}]}]}], ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{"R", " ", "-", " ", "x"}], ")"}]}]}], "}"}]}], 
+   "]"}]}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"SSA", "[", "ph", "]"}], " ", "-", " ", 
+      RowBox[{"Rot", "[", 
+       RowBox[{"ph", ",", " ", 
+        RowBox[{"TA", "[", 
+         RowBox[{"x", ",", " ", "y", ",", " ", "z"}], "]"}]}], "]"}]}], ",", 
+     " ", "asmA"}], "]"}], ",", " ", 
+   RowBox[{"zq", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"SSB", "[", "ph", "]"}], " ", "-", " ", 
+      RowBox[{"Rot", "[", 
+       RowBox[{
+        RowBox[{"-", "ph"}], ",", " ", 
+        RowBox[{"TB", "[", 
+         RowBox[{"x", ",", " ", "y", ",", " ", "z"}], "]"}]}], "]"}]}], ",", 
+     " ", "asmA"}], "]"}]}], "}"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"True", ",", "True"}], "}"}]], "Output"],
+
 Cell["Proposition 3: observation partials", "Section"],
 
 Cell["\<\
@@ -1752,12 +2209,76 @@ Cell[BoxData[
 
 Cell[BoxData["True"], "Output"],
 
+Cell["Proposition 5: one revolution reverses u", "Section"],
+
+Cell["\<\
+With u = u0 cos(th) + q sin(th), th = omega s (S&S (13,20)): K(u) = (K(u0) + \
+K(q))/2 + (K(u0) - K(q))/2 cos(2 th) + L3(u0) q sin(2 th), and u at th + Pi \
+is -u. Expected True, True.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{"zq", "[", 
+  RowBox[{"TrigReduce", "[", 
+   RowBox[{"Expand", "[", 
+    RowBox[{
+     RowBox[{"ksx", "[", 
+      RowBox[{
+       RowBox[{"us", " ", 
+        RowBox[{"Cos", "[", "th", "]"}]}], " ", "+", " ", 
+       RowBox[{"ws", " ", 
+        RowBox[{"Sin", "[", "th", "]"}]}]}], "]"}], " ", "-", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"ksx", "[", "us", "]"}], " ", "+", " ", 
+          RowBox[{"ksx", "[", "ws", "]"}]}], ")"}], "/", "2"}], " ", "+", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"ksx", "[", "us", "]"}], " ", "-", " ", 
+           RowBox[{"ksx", "[", "ws", "]"}]}], ")"}], "/", "2"}], " ", 
+        RowBox[{"Cos", "[", 
+         RowBox[{"2", " ", "th"}], "]"}]}], " ", "+", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"L3", "[", "us", "]"}], " ", ".", " ", "ws"}], " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"2", " ", "th"}], "]"}]}]}], ")"}]}], "]"}], "]"}], 
+  "]"}]], "Input"],
+
+Cell[BoxData["True"], "Output"],
+
+Cell[BoxData[
+ RowBox[{"zq", "[", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"us", " ", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"th", " ", "+", " ", "Pi"}], "]"}]}], " ", "+", " ", 
+     RowBox[{"ws", " ", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"th", " ", "+", " ", "Pi"}], "]"}]}]}], ")"}], " ", "+", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"us", " ", 
+      RowBox[{"Cos", "[", "th", "]"}]}], " ", "+", " ", 
+     RowBox[{"ws", " ", 
+      RowBox[{"Sin", "[", "th", "]"}]}]}], ")"}]}], "]"}]], "Input"],
+
+Cell[BoxData["True"], "Output"],
+
 Cell["Theorem 6: the conditioning of eq 2.73", "Section"],
 
 Cell["\<\
 Worked in (Ra, El, r). gradS inverts the Jacobian of x(Ra, El, r) (True). For \
 eq 2.73, v = (sin El/2) grad Ra (True), and tau^2 = tan^2(El)/4. Then \
-tan^2(El)/4 <= 1/4 exactly for |El| <= Pi/4.\
+tan^2(El)/4 <= 1/4 exactly for |El| <= Pi/4. Finally S&S (44,39): for the \
+east and north vectors a, b along a path, -(a', b) = -sin(El) Ra' (True).\
 \>", "Text"],
 
 Cell[BoxData[
@@ -1889,7 +2410,52 @@ Cell[BoxData[
  RowBox[{
   RowBox[{"-", 
    FractionBox["\[Pi]", "4"]}], "\[LessEqual]", "el", "\[LessEqual]", 
-  FractionBox["\[Pi]", "4"]}]], "Output"]
+  FractionBox["\[Pi]", "4"]}]], "Output"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"aE", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"ra", "[", "t", "]"}], "]"}]}], ",", " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"ra", "[", "t", "]"}], "]"}], ",", " ", "0"}], "}"}]}], ";", 
+  " ", 
+  RowBox[{"bN", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"Sin", "[", 
+        RowBox[{"el", "[", "t", "]"}], "]"}]}], " ", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"ra", "[", "t", "]"}], "]"}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"Sin", "[", 
+        RowBox[{"el", "[", "t", "]"}], "]"}]}], " ", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"ra", "[", "t", "]"}], "]"}]}], ",", " ", 
+     RowBox[{"Cos", "[", 
+      RowBox[{"el", "[", "t", "]"}], "]"}]}], "}"}]}], ";"}]], "Input"],
+
+Cell[BoxData[
+ RowBox[{"zq", "[", 
+  RowBox[{
+   RowBox[{"-", 
+    RowBox[{
+     RowBox[{"D", "[", 
+      RowBox[{"aE", ",", " ", "t"}], "]"}], " ", ".", " ", "bN"}]}], " ", "+",
+    " ", 
+   RowBox[{
+    RowBox[{"Sin", "[", 
+     RowBox[{"el", "[", "t", "]"}], "]"}], " ", 
+    RowBox[{
+     RowBox[{"ra", "'"}], "[", "t", "]"}]}]}], "]"}]], "Input"],
+
+Cell[BoxData["True"], "Output"]
 },
 FrontEndVersion->"10.0 for Microsoft Windows (64-bit) (July 1, 2014)",
 StyleDefinitions->"Default.nb"
@@ -1906,151 +2472,188 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[558, 20, 77, 0, 70, "Title"],
-Cell[638, 22, 457, 7, 70, "Text"],
-Cell[1098, 31, 30, 0, 70, "Section"],
-Cell[1131, 33, 211, 4, 70, "Text"],
-Cell[1345, 39, 76, 1, 70, "Input"],
-Cell[1424, 42, 1620, 50, 70, "Input"],
-Cell[3047, 94, 151, 4, 70, "Input"],
-Cell[3201, 100, 154, 4, 70, "Input"],
-Cell[3358, 106, 440, 14, 70, "Input"],
-Cell[3801, 122, 300, 9, 70, "Input"],
-Cell[4104, 133, 737, 24, 70, "Input"],
-Cell[4844, 159, 448, 13, 70, "Input"],
-Cell[5295, 174, 383, 12, 70, "Input"],
-Cell[5681, 188, 41, 0, 70, "Section"],
-Cell[5725, 190, 221, 4, 70, "Text"],
-Cell[5949, 196, 1836, 55, 70, "Input"],
-Cell[7788, 253, 151, 4, 70, "Output"],
-Cell[7942, 259, 56, 0, 70, "Section"],
-Cell[8001, 261, 248, 4, 70, "Text"],
-Cell[8252, 267, 249, 7, 70, "Input"],
-Cell[8504, 276, 562, 16, 70, "Input"],
-Cell[9069, 294, 31, 0, 70, "Output"],
-Cell[9103, 296, 1089, 33, 70, "Input"],
-Cell[10195, 331, 79, 2, 70, "Output"],
-Cell[10277, 335, 197, 4, 70, "Text"],
-Cell[10477, 341, 231, 7, 70, "Input"],
-Cell[10711, 350, 1550, 47, 70, "Input"],
-Cell[12264, 399, 137, 4, 70, "Output"],
-Cell[12404, 405, 73, 0, 70, "Section"],
-Cell[12480, 407, 155, 3, 70, "Text"],
-Cell[12638, 412, 887, 27, 70, "Input"],
-Cell[13528, 441, 408, 12, 70, "Input"],
-Cell[13939, 455, 741, 22, 70, "Input"],
-Cell[14683, 479, 79, 2, 70, "Output"],
-Cell[14765, 483, 262, 5, 70, "Text"],
-Cell[15030, 490, 605, 18, 70, "Input"],
-Cell[15638, 510, 1465, 43, 70, "Input"],
-Cell[17106, 555, 92, 2, 70, "Output"],
-Cell[17201, 559, 52, 0, 70, "Section"],
-Cell[17256, 561, 114, 3, 70, "Text"],
-Cell[17373, 566, 381, 12, 70, "Input"],
-Cell[17757, 580, 31, 0, 70, "Output"],
-Cell[17791, 582, 47, 0, 70, "Section"],
-Cell[17841, 584, 166, 3, 70, "Text"],
-Cell[18010, 589, 452, 13, 70, "Input"],
-Cell[18465, 604, 121, 4, 70, "Output"],
-Cell[18589, 610, 275, 8, 70, "Input"],
-Cell[18867, 620, 83, 2, 70, "Output"],
-Cell[18953, 624, 49, 0, 70, "Section"],
-Cell[19005, 626, 237, 4, 70, "Text"],
-Cell[19245, 632, 1210, 40, 70, "Input"],
-Cell[20458, 674, 274, 7, 70, "Input"],
-Cell[20735, 683, 824, 25, 70, "Output"],
-Cell[21562, 710, 897, 27, 70, "Input"],
-Cell[22462, 739, 79, 2, 70, "Output"],
-Cell[22544, 743, 263, 7, 70, "Input"],
-Cell[22810, 752, 31, 0, 70, "Output"],
-Cell[22844, 754, 60, 0, 70, "Section"],
-Cell[22907, 756, 127, 3, 70, "Text"],
-Cell[23037, 761, 156, 4, 70, "Input"],
-Cell[23196, 767, 1664, 52, 70, "Input"],
-Cell[24863, 821, 92, 2, 70, "Output"],
-Cell[24958, 825, 53, 0, 70, "Section"],
-Cell[25014, 827, 141, 3, 70, "Text"],
-Cell[25158, 832, 428, 12, 70, "Input"],
-Cell[25589, 846, 507, 16, 70, "Input"],
-Cell[26099, 864, 79, 2, 70, "Output"],
-Cell[26181, 868, 204, 4, 70, "Text"],
-Cell[26388, 874, 815, 22, 70, "Input"],
-Cell[27206, 898, 129, 3, 70, "Input"],
-Cell[27338, 903, 470, 16, 70, "Output"],
-Cell[27811, 921, 392, 12, 70, "Input"],
-Cell[28206, 935, 31, 0, 70, "Output"],
-Cell[28240, 937, 74, 0, 70, "Section"],
-Cell[28317, 939, 210, 4, 70, "Text"],
-Cell[28530, 945, 1799, 53, 70, "Input"],
-Cell[30332, 1000, 121, 3, 70, "Output"],
-Cell[30456, 1005, 97, 2, 70, "Text"],
-Cell[30556, 1009, 698, 20, 70, "Input"],
-Cell[31257, 1031, 416, 12, 70, "Input"],
-Cell[31676, 1045, 31, 0, 70, "Output"],
-Cell[31710, 1047, 72, 0, 70, "Section"],
-Cell[31785, 1049, 277, 5, 70, "Text"],
-Cell[32065, 1056, 993, 30, 70, "Input"],
-Cell[33061, 1088, 1423, 40, 70, "Input"],
-Cell[34487, 1130, 92, 2, 70, "Output"],
-Cell[34582, 1134, 189, 4, 70, "Text"],
-Cell[34774, 1140, 337, 10, 70, "Input"],
-Cell[35114, 1152, 701, 20, 70, "Input"],
-Cell[35818, 1174, 79, 2, 70, "Output"],
-Cell[35900, 1178, 72, 0, 70, "Section"],
-Cell[35975, 1180, 238, 4, 70, "Text"],
-Cell[36216, 1186, 995, 30, 70, "Input"],
-Cell[37214, 1218, 992, 30, 70, "Input"],
-Cell[38209, 1250, 393, 12, 70, "Input"],
-Cell[38605, 1264, 250, 8, 70, "Input"],
-Cell[38858, 1274, 312, 9, 70, "Input"],
-Cell[39173, 1285, 518, 16, 70, "Input"],
-Cell[39694, 1303, 266, 8, 70, "Input"],
-Cell[39963, 1313, 31, 0, 70, "Output"],
-Cell[39997, 1315, 1191, 33, 70, "Input"],
-Cell[41191, 1350, 72, 2, 70, "Output"],
-Cell[41266, 1354, 55, 0, 70, "Section"],
-Cell[41324, 1356, 187, 4, 70, "Text"],
-Cell[41514, 1362, 1054, 29, 70, "Input"],
-Cell[42571, 1393, 92, 2, 70, "Output"],
-Cell[42666, 1397, 96, 2, 70, "Section"],
-Cell[42765, 1401, 213, 4, 70, "Text"],
-Cell[42981, 1407, 274, 8, 70, "Input"],
-Cell[43258, 1417, 2368, 74, 70, "Input"],
-Cell[45629, 1493, 121, 3, 70, "Output"],
-Cell[45753, 1498, 199, 4, 70, "Text"],
-Cell[45955, 1504, 376, 12, 70, "Input"],
-Cell[46334, 1518, 415, 12, 70, "Input"],
-Cell[46752, 1532, 31, 0, 70, "Output"],
-Cell[46786, 1534, 585, 17, 70, "Input"],
-Cell[47374, 1553, 213, 8, 70, "Output"],
-Cell[47590, 1563, 767, 23, 70, "Input"],
-Cell[48360, 1588, 31, 0, 70, "Output"],
-Cell[48394, 1590, 54, 0, 70, "Section"],
-Cell[48451, 1592, 304, 5, 70, "Text"],
-Cell[48758, 1599, 514, 16, 70, "Input"],
-Cell[49275, 1617, 518, 16, 70, "Input"],
-Cell[49796, 1635, 31, 0, 70, "Output"],
-Cell[49830, 1637, 532, 16, 70, "Input"],
-Cell[50365, 1655, 224, 7, 70, "Input"],
-Cell[50592, 1664, 1253, 41, 70, "Output"],
-Cell[51848, 1707, 61, 0, 70, "Section"],
-Cell[51912, 1709, 113, 3, 70, "Text"],
-Cell[52028, 1714, 290, 8, 70, "Input"],
-Cell[52321, 1724, 815, 26, 70, "Input"],
-Cell[53139, 1752, 31, 0, 70, "Output"],
-Cell[53173, 1754, 57, 0, 70, "Section"],
-Cell[53233, 1756, 220, 4, 70, "Text"],
-Cell[53456, 1762, 1157, 34, 70, "Input"],
-Cell[54616, 1798, 223, 7, 70, "Input"],
-Cell[54842, 1807, 387, 12, 70, "Input"],
-Cell[55232, 1821, 31, 0, 70, "Output"],
-Cell[55266, 1823, 296, 9, 70, "Input"],
-Cell[55565, 1834, 400, 12, 70, "Input"],
-Cell[55968, 1848, 269, 8, 70, "Input"],
-Cell[56240, 1858, 31, 0, 70, "Output"],
-Cell[56274, 1860, 183, 5, 70, "Input"],
-Cell[56460, 1867, 104, 3, 70, "Output"],
-Cell[56567, 1872, 412, 13, 70, "Input"],
-Cell[56982, 1887, 152, 4, 70, "Output"]
+Cell[638, 22, 540, 8, 70, "Text"],
+Cell[1181, 32, 30, 0, 70, "Section"],
+Cell[1214, 34, 211, 4, 70, "Text"],
+Cell[1428, 40, 76, 1, 70, "Input"],
+Cell[1507, 43, 1620, 50, 70, "Input"],
+Cell[3130, 95, 151, 4, 70, "Input"],
+Cell[3284, 101, 154, 4, 70, "Input"],
+Cell[3441, 107, 440, 14, 70, "Input"],
+Cell[3884, 123, 300, 9, 70, "Input"],
+Cell[4187, 134, 737, 24, 70, "Input"],
+Cell[4927, 160, 448, 13, 70, "Input"],
+Cell[5378, 175, 383, 12, 70, "Input"],
+Cell[5764, 189, 41, 0, 70, "Section"],
+Cell[5808, 191, 221, 4, 70, "Text"],
+Cell[6032, 197, 1836, 55, 70, "Input"],
+Cell[7871, 254, 151, 4, 70, "Output"],
+Cell[8025, 260, 56, 0, 70, "Section"],
+Cell[8084, 262, 248, 4, 70, "Text"],
+Cell[8335, 268, 249, 7, 70, "Input"],
+Cell[8587, 277, 562, 16, 70, "Input"],
+Cell[9152, 295, 31, 0, 70, "Output"],
+Cell[9186, 297, 1089, 33, 70, "Input"],
+Cell[10278, 332, 79, 2, 70, "Output"],
+Cell[10360, 336, 197, 4, 70, "Text"],
+Cell[10560, 342, 231, 7, 70, "Input"],
+Cell[10794, 351, 1550, 47, 70, "Input"],
+Cell[12347, 400, 137, 4, 70, "Output"],
+Cell[12487, 406, 152, 3, 70, "Text"],
+Cell[12642, 411, 844, 25, 70, "Input"],
+Cell[13489, 438, 487, 14, 70, "Input"],
+Cell[13979, 454, 79, 2, 70, "Output"],
+Cell[14061, 458, 69, 0, 70, "Section"],
+Cell[14133, 460, 426, 7, 70, "Text"],
+Cell[14562, 469, 425, 13, 70, "Input"],
+Cell[14990, 484, 560, 17, 70, "Input"],
+Cell[15553, 503, 1545, 43, 70, "Input"],
+Cell[17101, 548, 105, 2, 70, "Output"],
+Cell[17209, 552, 466, 14, 70, "Input"],
+Cell[17678, 568, 79, 2, 70, "Output"],
+Cell[17760, 572, 887, 26, 70, "Input"],
+Cell[18650, 600, 31, 0, 70, "Output"],
+Cell[18684, 602, 73, 0, 70, "Section"],
+Cell[18760, 604, 155, 3, 70, "Text"],
+Cell[18918, 609, 887, 27, 70, "Input"],
+Cell[19808, 638, 408, 12, 70, "Input"],
+Cell[20219, 652, 741, 22, 70, "Input"],
+Cell[20963, 676, 79, 2, 70, "Output"],
+Cell[21045, 680, 262, 5, 70, "Text"],
+Cell[21310, 687, 605, 18, 70, "Input"],
+Cell[21918, 707, 1465, 43, 70, "Input"],
+Cell[23386, 752, 92, 2, 70, "Output"],
+Cell[23481, 756, 52, 0, 70, "Section"],
+Cell[23536, 758, 114, 3, 70, "Text"],
+Cell[23653, 763, 381, 12, 70, "Input"],
+Cell[24037, 777, 31, 0, 70, "Output"],
+Cell[24071, 779, 47, 0, 70, "Section"],
+Cell[24121, 781, 166, 3, 70, "Text"],
+Cell[24290, 786, 452, 13, 70, "Input"],
+Cell[24745, 801, 121, 4, 70, "Output"],
+Cell[24869, 807, 275, 8, 70, "Input"],
+Cell[25147, 817, 83, 2, 70, "Output"],
+Cell[25233, 821, 49, 0, 70, "Section"],
+Cell[25285, 823, 237, 4, 70, "Text"],
+Cell[25525, 829, 1210, 40, 70, "Input"],
+Cell[26738, 871, 274, 7, 70, "Input"],
+Cell[27015, 880, 824, 25, 70, "Output"],
+Cell[27842, 907, 897, 27, 70, "Input"],
+Cell[28742, 936, 79, 2, 70, "Output"],
+Cell[28824, 940, 263, 7, 70, "Input"],
+Cell[29090, 949, 31, 0, 70, "Output"],
+Cell[29124, 951, 60, 0, 70, "Section"],
+Cell[29187, 953, 127, 3, 70, "Text"],
+Cell[29317, 958, 156, 4, 70, "Input"],
+Cell[29476, 964, 1664, 52, 70, "Input"],
+Cell[31143, 1018, 92, 2, 70, "Output"],
+Cell[31238, 1022, 209, 4, 70, "Text"],
+Cell[31450, 1028, 1046, 30, 70, "Input"],
+Cell[32499, 1060, 79, 2, 70, "Output"],
+Cell[32581, 1064, 53, 0, 70, "Section"],
+Cell[32637, 1066, 141, 3, 70, "Text"],
+Cell[32781, 1071, 428, 12, 70, "Input"],
+Cell[33212, 1085, 507, 16, 70, "Input"],
+Cell[33722, 1103, 79, 2, 70, "Output"],
+Cell[33804, 1107, 253, 4, 70, "Text"],
+Cell[34060, 1113, 815, 22, 70, "Input"],
+Cell[34878, 1137, 129, 3, 70, "Input"],
+Cell[35010, 1142, 470, 16, 70, "Output"],
+Cell[35483, 1160, 839, 23, 70, "Input"],
+Cell[36325, 1185, 123, 3, 70, "Input"],
+Cell[36451, 1190, 31, 0, 70, "Output"],
+Cell[36485, 1192, 74, 0, 70, "Section"],
+Cell[36562, 1194, 210, 4, 70, "Text"],
+Cell[36775, 1200, 1799, 53, 70, "Input"],
+Cell[38577, 1255, 121, 3, 70, "Output"],
+Cell[38701, 1260, 112, 3, 70, "Text"],
+Cell[38816, 1265, 698, 20, 70, "Input"],
+Cell[39517, 1287, 416, 12, 70, "Input"],
+Cell[39936, 1301, 31, 0, 70, "Output"],
+Cell[39970, 1303, 72, 0, 70, "Section"],
+Cell[40045, 1305, 106, 3, 70, "Text"],
+Cell[40154, 1310, 981, 31, 70, "Input"],
+Cell[41138, 1343, 31, 0, 70, "Output"],
+Cell[41172, 1345, 277, 5, 70, "Text"],
+Cell[41452, 1352, 993, 30, 70, "Input"],
+Cell[42448, 1384, 1423, 40, 70, "Input"],
+Cell[43874, 1426, 92, 2, 70, "Output"],
+Cell[43969, 1430, 189, 4, 70, "Text"],
+Cell[44161, 1436, 337, 10, 70, "Input"],
+Cell[44501, 1448, 701, 20, 70, "Input"],
+Cell[45205, 1470, 79, 2, 70, "Output"],
+Cell[45287, 1474, 93, 2, 70, "Section"],
+Cell[45383, 1478, 393, 6, 70, "Text"],
+Cell[45779, 1486, 995, 30, 70, "Input"],
+Cell[46777, 1518, 992, 30, 70, "Input"],
+Cell[47772, 1550, 393, 12, 70, "Input"],
+Cell[48168, 1564, 250, 8, 70, "Input"],
+Cell[48421, 1574, 312, 9, 70, "Input"],
+Cell[48736, 1585, 518, 16, 70, "Input"],
+Cell[49257, 1603, 266, 8, 70, "Input"],
+Cell[49526, 1613, 31, 0, 70, "Output"],
+Cell[49560, 1615, 1191, 33, 70, "Input"],
+Cell[50754, 1650, 72, 2, 70, "Output"],
+Cell[50829, 1654, 1217, 34, 70, "Input"],
+Cell[52049, 1690, 49, 1, 70, "Output"],
+Cell[52101, 1693, 55, 0, 70, "Section"],
+Cell[52159, 1695, 298, 5, 70, "Text"],
+Cell[52460, 1702, 1417, 39, 70, "Input"],
+Cell[53880, 1743, 105, 2, 70, "Output"],
+Cell[53988, 1747, 96, 2, 70, "Section"],
+Cell[54087, 1751, 213, 4, 70, "Text"],
+Cell[54303, 1757, 274, 8, 70, "Input"],
+Cell[54580, 1767, 2368, 74, 70, "Input"],
+Cell[56951, 1843, 121, 3, 70, "Output"],
+Cell[57075, 1848, 199, 4, 70, "Text"],
+Cell[57277, 1854, 376, 12, 70, "Input"],
+Cell[57656, 1868, 415, 12, 70, "Input"],
+Cell[58074, 1882, 31, 0, 70, "Output"],
+Cell[58108, 1884, 585, 17, 70, "Input"],
+Cell[58696, 1903, 213, 8, 70, "Output"],
+Cell[58912, 1913, 767, 23, 70, "Input"],
+Cell[59682, 1938, 31, 0, 70, "Output"],
+Cell[59716, 1940, 146, 3, 70, "Text"],
+Cell[59865, 1945, 1200, 35, 70, "Input"],
+Cell[61068, 1982, 1204, 36, 70, "Input"],
+Cell[62275, 2020, 687, 21, 70, "Input"],
+Cell[62965, 2043, 79, 2, 70, "Output"],
+Cell[63047, 2047, 54, 0, 70, "Section"],
+Cell[63104, 2049, 304, 5, 70, "Text"],
+Cell[63411, 2056, 514, 16, 70, "Input"],
+Cell[63928, 2074, 518, 16, 70, "Input"],
+Cell[64449, 2092, 31, 0, 70, "Output"],
+Cell[64483, 2094, 532, 16, 70, "Input"],
+Cell[65018, 2112, 224, 7, 70, "Input"],
+Cell[65245, 2121, 1253, 41, 70, "Output"],
+Cell[66501, 2164, 61, 0, 70, "Section"],
+Cell[66565, 2166, 113, 3, 70, "Text"],
+Cell[66681, 2171, 290, 8, 70, "Input"],
+Cell[66974, 2181, 815, 26, 70, "Input"],
+Cell[67792, 2209, 31, 0, 70, "Output"],
+Cell[67826, 2211, 59, 0, 70, "Section"],
+Cell[67888, 2213, 208, 4, 70, "Text"],
+Cell[68099, 2219, 1071, 31, 70, "Input"],
+Cell[69173, 2252, 31, 0, 70, "Output"],
+Cell[69207, 2254, 532, 16, 70, "Input"],
+Cell[69742, 2272, 31, 0, 70, "Output"],
+Cell[69776, 2274, 57, 0, 70, "Section"],
+Cell[69836, 2276, 325, 5, 70, "Text"],
+Cell[70164, 2283, 1157, 34, 70, "Input"],
+Cell[71324, 2319, 223, 7, 70, "Input"],
+Cell[71550, 2328, 387, 12, 70, "Input"],
+Cell[71940, 2342, 31, 0, 70, "Output"],
+Cell[71974, 2344, 296, 9, 70, "Input"],
+Cell[72273, 2355, 400, 12, 70, "Input"],
+Cell[72676, 2369, 269, 8, 70, "Input"],
+Cell[72948, 2379, 31, 0, 70, "Output"],
+Cell[72982, 2381, 183, 5, 70, "Input"],
+Cell[73168, 2388, 104, 3, 70, "Output"],
+Cell[73275, 2393, 412, 13, 70, "Input"],
+Cell[73690, 2408, 152, 4, 70, "Output"],
+Cell[73845, 2414, 861, 27, 70, "Input"],
+Cell[74709, 2443, 351, 12, 70, "Input"],
+Cell[75063, 2457, 31, 0, 70, "Output"]
 }
 ]
 *)
