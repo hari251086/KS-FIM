@@ -619,5 +619,5 @@ sections. `REPORT.pdf` is the 2026-08-05 rendering and does not include
 this section.
 
 A proof of the section's main result with these corrections (issue #8,
-2026-12-29) is in `docs/proof_2_3_4.pdf`, checked in
-`notebooks/proof_2_3_4.nb`.
+2026-12-29), revised against Stiefel & Scheifele (1971), is in
+`docs/proof_2_3_4.pdf`, checked in `notebooks/proof_2_3_4.nb`.

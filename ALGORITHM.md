@@ -715,7 +715,7 @@ what a corrected version would say.
 2. "Psi can be chosen freely": under eq 2.37, only ψ = 0 gives an inverse.
    The free angle is the fibre rotation `R(φ)u = cos φ u + sin φ Ju`.
 3. Table 2.2, x < 0 row: the left side "u3 = (z u2 - y u3)/(r - x)"
-   should read u4.
+   should read u4, as in Stiefel & Scheifele (1971) (9,62) and (9,70).
 4. "Meyachi" should read Miyachi.
 5. Table 2.2 does not tend to singularity: √r‖du/dx‖ ≤ 1. Its defect is a
    fibre jump at x = 0. Eq 2.73 trades it for a -u jump at the Ra cut and
@@ -726,8 +726,8 @@ what a corrected version would say.
    TLE epochs at the nodes and a north-heavy remainder. Neither figure
    shows that one map is better than the other.
 7. Eq 2.48 (§2.3.1, used by §2.3.4): u3′ is printed as a copy of u1′. It
-   should be ½(−u3ẋ − u4ẏ + u1ż), the third row of Lᵀ(u)(ẋ, 0)/2. Found
-   in issue #8.
+   should be ½(−u3ẋ − u4ẏ + u1ż), the third row of Lᵀ(u)(ẋ, 0)/2, as
+   printed in Stiefel & Scheifele (1971) (9,71). Found in issue #8.
 
 ### Issue #8: proof of §2.3.4 (2026-12-29)
 
@@ -744,17 +744,45 @@ false statement with a proved one. Every identity is checked in
 - **Psi (Proposition 1).** Under eq 2.37, the Ikeda & Miyachi form with
   angle ψ maps to a point whose z-component is r sin El cos ψ, so only
   ψ ≡ 0 gives an inverse.
-- **No continuous inverse on a sphere (Theorem 4).** A continuous
-  section σ: S² → S³ would make h∘σ = id factor through π2(S³) = 0. The
-  common curl of the fibre-turning field, with flux −2π, is the
-  quantitative form.
+- **No continuous inverse on a sphere (Theorem 4).** For any inverse s,
+  η(s(x)) is a unit tangent field on the sphere (Lemma 3). Here η(u) is
+  L3(u)c2(u)/r, with c2 the second column of L(u). By Poincaré–Brouwer
+  that field cannot be continuous. Since η(−u) = η(u), this holds even
+  if s may change sign from point to point. The π2(S³) = 0 argument
+  stays as Remark 4. The common curl of the fibre-turning field, with
+  flux −2π through a sphere and −π through a hemisphere, is the
+  quantitative form (Remark 5).
 - **Replacements for the false statements.**
-  - Table 2.2: √r‖Du‖ ≤ 1 (Lemma 4, Theorem 5).
+  - Table 2.2: √r‖Du‖ ≤ 1 (Lemma 5, Theorem 5).
   - The path-continuous inverse is the unique solution of
     u̇ = Lᵀ(u)(ẋ, 0)/(2|u|²), the KS flow itself (Proposition 4).
+  - Unperturbed motion: u(s + π/ω) = −u(s) while x goes once round
+    the orbit (Proposition 5). So no pointwise inverse matches the
+    propagated u over a whole revolution.
   - Jumps per revolution: two for Table 2.2, one for eq 2.73, for any
     orbit plane not containing the z-axis. Eq 2.73's conditioning is no
-    worse only for i ≤ 45° (Theorem 6, Proposition 5).
+    worse only for i ≤ 45° (Theorem 6, Proposition 6).
+- **Revision 2: checked against Stiefel & Scheifele (1971).** Table 2 of
+  the PDF maps each thesis formula to the book's (section, equation)
+  number.
+  - The book already contains, in order of where it is cited:
+    - Table 2.2 = (9,69)–(9,70). The book switches branch on the sign
+      of x so the denominators vanish only at r = 0 (p. 33).
+    - The fibre = (43,9).
+    - Velocity = (9,37), (9,71).
+    - Equations of motion 2.45–2.47 = (9,53).
+    - Independence of the inverse: p. 26 and §9 Theorem 8.
+    - The path-continuous inverse = (43,13), whose proof the book
+      leaves to the reader.
+    - The conformal factor 1/(2√r) behind Lemma 5's bound = §43
+      Theorem 3.
+  - New from the book's §44 picture (a KS point as a position plus a
+    unit tangent direction η):
+    - eq 2.73 attaches the local east vector, with η = (−sin Ra,
+      cos Ra, 0);
+    - up to sign, eq 2.73 is continuous off the z-axis (Corollary 4);
+    - the book's parallel-transport law ω̇ = −sin El·Ṙa (44,39) gives
+      Theorem 6's v = ½ sin El ∇Ra independently.
 
 ## 9. Known Limitations
 

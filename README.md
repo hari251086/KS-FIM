@@ -130,7 +130,7 @@ Phase D, the verdict, against the criteria fixed before any run:
 `ALGORITHM.md` lists the printed slips in §2.3.4 as an erratum.
 
 **Issue #8 (done 2026-12-29)** turns this into a proof,
-`docs/proof_2_3_4.pdf` (7 pages), checked step by step in
+`docs/proof_2_3_4.pdf` (10 pages), checked step by step in
 `notebooks/proof_2_3_4.nb`. It proves the section's main result:
 - eqs 2.71-2.73 give an inverse of the KS map, with Ra by atan2 and
   Psi = 0;
@@ -142,13 +142,28 @@ Phase D, the verdict, against the criteria fixed before any run:
 For the three statements that do not hold, it proves what is true
 instead:
 - Table 2.2 is regular: √r·‖du/dx‖ ≤ 1.
-- No inverse is continuous on a whole sphere (Hopf bundle, π2(S³) = 0).
-  The path-continuous inverse is the KS flow itself.
+- No inverse is continuous on a whole sphere, even if its sign may
+  change from point to point (Poincaré–Brouwer). The path-continuous
+  inverse is the KS flow itself, and one Kepler revolution takes it from
+  u to −u, so no pointwise inverse matches it over a revolution.
 - Eq 2.73 jumps once per revolution against twice, but is worse
   conditioned above 45° latitude.
 
 It also found one more slip, in eq 2.48: u3′ is printed as a copy of
 u1′; it should be ½(−u3ẋ − u4ẏ + u1ż).
+
+The proof is revised against Stiefel & Scheifele (1971), cited by their
+(section, equation) numbers:
+- Table 2.2 is their (9,69)–(9,70), and their p. 33 says its
+  denominators vanish only at r = 0.
+- The fibre is their (43,9), and the velocity rule is (9,37) and (9,71).
+  (9,71) also confirms the corrected u3′.
+- Their §9 Theorem 8 already implies that the trajectory does not depend
+  on the inverse.
+
+Eqs 2.71–2.73 are not in the book. In its picture of a KS point as a
+position with a tangent direction (§44), eq 2.73 attaches the local east
+direction to each position.
 
 Independent of every other repo under `GitHub\` except KSROP (reused for
 the KS transformation, same pattern as KS-Pc/OREM).
@@ -207,7 +222,8 @@ KS-FIM/
 │                                        forms of the notebook (issue #7)
 ├── docs/
 │   └── proof_2_3_4.tex/.pdf  issue #8: proof of thesis section 2.3.4,
-│                             with the corrections it needs
+│                             with the corrections it needs, revised
+│                             against Stiefel & Scheifele (1971)
 ├── notebooks/
 │   ├── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
 │   │                         section 2.3.4 (Mathematica, with outputs)
@@ -279,7 +295,7 @@ invoking `fpm`). Not yet verified with `gfortran`.
   `nbcells.py` and `run_notebook.wls` are copies of KS-Obl's `tools/` files;
   change them there first.
 - Issue #8 proof: `notebooks/proof_2_3_4.nb` is built the same way from
-  `tools/gen_nb_proof.py` (70 input cells, about 2 s). The PDF is built
+  `tools/gen_nb_proof.py` (88 input cells, about 1 s). The PDF is built
   with any LaTeX engine; here, Tectonic:
   `tectonic -X compile docs/proof_2_3_4.tex`.
 - Issue #7 Phase C (Python with numpy, matplotlib and sgp4; about 1 min):
@@ -391,6 +407,17 @@ Phase 2.
   the true statements that replace the three false ones. Every identity is
   checked in `notebooks/proof_2_3_4.nb` (`tools/gen_nb_proof.py`). New
   slip found: eq 2.48's u3′.
+- **2026-12-29** — Issue #8, revision 2: the proof is checked against
+  Stiefel & Scheifele (1971). Every step that the book contains now cites
+  it (thesis-to-book equation table in §1). New results:
+  - eq 2.73 is the book's "position plus east direction" (§44);
+  - Theorem 4 is now proved via Poincaré–Brouwer, and it now holds even
+    for inverses that may change sign;
+  - the book's holonomy (§44 Theorem 8) is set beside the curl result;
+  - one Kepler revolution reverses u (Proposition 5);
+  - the book gives an independent derivation of Theorem 6.
+
+  The notebook grows to 88 input cells, all `True`.
 
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,
