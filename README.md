@@ -130,7 +130,7 @@ Phase D, the verdict, against the criteria fixed before any run:
 `ALGORITHM.md` lists the printed slips in §2.3.4 as an erratum.
 
 **Issue #8 (done 2026-12-29)** turns this into a proof,
-`docs/proof_2_3_4.pdf` (10 pages), checked step by step in
+`proof_2_3_4.pdf` (10 pages, kept locally, not in the repo), checked step by step in
 `notebooks/proof_2_3_4.nb`. It proves the section's main result:
 - eqs 2.71-2.73 give an inverse of the KS map, with Ra by atan2 and
   Psi = 0;
@@ -220,15 +220,11 @@ KS-FIM/
 │   └── test_ks_inverse.F               inverse KS maps against each
 │                                        other, car2ks and the closed
 │                                        forms of the notebook (issue #7)
-├── docs/
-│   └── proof_2_3_4.tex/.pdf  issue #8: proof of thesis section 2.3.4,
-│                             with the corrections it needs, revised
-│                             against Stiefel & Scheifele (1971)
 ├── notebooks/
 │   ├── inverse_ks_2_3_4.nb   issue #7 Phase A: exact algebra of thesis
 │   │                         section 2.3.4 (Mathematica, with outputs)
 │   └── proof_2_3_4.nb        issue #8: exact checks of every identity
-│                             in docs/proof_2_3_4.pdf
+│                             in the issue #8 proof (proof_2_3_4.pdf)
 ├── figures/
 │   └── issue7_catalog_ks_maps.png  issue #7 Phase C: data of thesis
 │                                   Figs 2.4/2.5 against a TLE catalogue
@@ -295,9 +291,7 @@ invoking `fpm`). Not yet verified with `gfortran`.
   `nbcells.py` and `run_notebook.wls` are copies of KS-Obl's `tools/` files;
   change them there first.
 - Issue #8 proof: `notebooks/proof_2_3_4.nb` is built the same way from
-  `tools/gen_nb_proof.py` (88 input cells, about 1 s). The PDF is built
-  with any LaTeX engine; here, Tectonic:
-  `tectonic -X compile docs/proof_2_3_4.tex`.
+  `tools/gen_nb_proof.py` (88 input cells, about 1 s).
 - Issue #7 Phase C (Python with numpy, matplotlib and sgp4; about 1 min):
   `py -3 -I tools/catalog_ks_maps.py <dir> <catalogue.tle> 2018-12-09T13:00 <out_dir>`.
   `<dir>` holds the 2018 figure data `KS_Full.out` and `KSO_Full.out`, and
@@ -419,6 +413,9 @@ Phase 2.
 
   The notebook grows to 88 input cells, all `True`.
 
+- **2026-12-31** — The issue #8 proof (`proof_2_3_4.tex`/`.pdf`) is no
+  longer in the repo; it is kept locally. `notebooks/proof_2_3_4.nb` and
+  its generator still name it by file. No change to any check.
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,
   rank-corrected reduced-determinant helpers), full test suite (28/28

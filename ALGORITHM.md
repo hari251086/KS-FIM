@@ -731,7 +731,7 @@ what a corrected version would say.
 
 ### Issue #8: proof of §2.3.4 (2026-12-29)
 
-`docs/proof_2_3_4.pdf` proves the main result of §2.3.4 and replaces each
+The proof `proof_2_3_4.pdf` (kept locally, not in the repo) proves the main result of §2.3.4 and replaces each
 false statement with a proved one. Every identity is checked in
 `notebooks/proof_2_3_4.nb`, under the same numbering.
 - **Main result (Theorems 1-3).**
