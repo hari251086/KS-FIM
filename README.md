@@ -415,7 +415,9 @@ Phase 2.
 
 - **2026-12-31** — The issue #8 proof (`proof_2_3_4.tex`/`.pdf`) is no
   longer in the repo; it is kept locally. `notebooks/proof_2_3_4.nb` and
-  its generator still name it by file. No change to any check.
+  its generator still name it by file. No change to any check. The same
+  day the two files were removed from the git history: the commits since
+  2026-12-29 have new hashes, so older clones must be re-cloned.
 - **2026-08-05** — Initial implementation. `src/linalg.F` (Jacobi
   eigenvalue solver), `src/fim.F` (Cartesian + KS FIM builders,
   rank-corrected reduced-determinant helpers), full test suite (28/28
