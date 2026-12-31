@@ -620,4 +620,4 @@ this section.
 
 A proof of the section's main result with these corrections (issue #8,
 2026-12-29), revised against Stiefel & Scheifele (1971), is in
-`docs/proof_2_3_4.pdf`, checked in `notebooks/proof_2_3_4.nb`.
+`proof_2_3_4.pdf` (kept locally, not in the repo), checked in `notebooks/proof_2_3_4.nb`.

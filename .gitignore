@@ -34,3 +34,6 @@ venv/
 
 # Local-only Claude Code project notes (never committed)
 CLAUDE.md
+
+# Papers and proofs are kept locally, not in the repo
+docs/
